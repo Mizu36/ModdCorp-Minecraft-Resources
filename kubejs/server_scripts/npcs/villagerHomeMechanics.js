@@ -31,13 +31,25 @@ const npcMap = new Map([
   ["elite_four_ghost_acerola", "humanoid_slim/elite_four_ghost_acerola"],
   ["elite_four_grass_chigusa", "humanoid_slim/elite_four_grass_chigusa"],
   ["champion_mizu", "humanoid_slim/champion_mizu"],
-  ["ceo", "humanoid/super_boss_ceo"]
+  ["ceo", "humanoid/super_boss_ceo"],
+  ["ceo_battle", "humanoid/super_boss_ceo_battle"],
+  ["special_stefan", "humanoid_slim/special_stefan"],
+  ["master_farm", "humanoid/master_farm"],
+  ["master_lucian", "humanoid/master_lucian"],
+  ["master_morimoto", "humanoid/master_morimoto"],
+  ["master_oaken", "humanoid/master_oaken"],
+  ["master_willice", "humanoid/master_willice"],
+  ["master_darya", "humanoid_slim/master_darya"],
+  ["master_ember", "humanoid_slim/master_ember"],
+  ["master_hanaori", "humanoid_slim/master_hanaori"],
+  ["master_verity", "humanoid_slim/master_verity"]
 ]);
 global.villagerHomeTypes = Array.from(npcMap.keys());
 const specialHomeTypes = ["nurse", "clerk", "shipmaster", "aviator", "subway", "league", "record", "gym_bug_trainer", "gym_leader_bug_shino",
   "gym_leader_electric_voltaire", "gym_leader_fire_tim", "gym_leader_ground_ashley", "gym_leader_ice_glacia",
   "gym_leader_normal_maddie", "gym_leader_poison_kinoko", "gym_leader_water_kamiya", "elite_four_dragon_ragnar",
-  "elite_four_steel_silas", "elite_four_ghost_acerola", "elite_four_grass_chigusa", "champion_mizu", "ceo"];
+  "elite_four_steel_silas", "elite_four_ghost_acerola", "elite_four_grass_chigusa", "champion_mizu", "ceo", "ceo_battle", "special_stefan",
+  "master_farm", "master_lucian", "master_morimoto", "master_oaken", "master_willice", "master_darya", "master_ember", "master_hanaori", "master_verity"];
 const getBoundNpc = (level, block, boundNpc) => {
   let nearbyNPCs = level.getLevel()
     .getServer()
