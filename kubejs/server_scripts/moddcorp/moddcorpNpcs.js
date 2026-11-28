@@ -173,6 +173,16 @@ global.gymTrainerEncounters = {
   champion_mizu_rematch: "champion_rematch",
   super_boss_ceo: "super_boss_ceo",
   super_boss_ceo_rematch: "super_boss_ceo_rematch",
+  special_stefan: "stefan",
+  master_verity: "master_verity",
+  master_willice: "master_willice",
+  master_farm: "master_farm",
+  master_lucian: "master_lucian",
+  master_darya: "master_darya",
+  master_morimoto: "master_morimoto",
+  master_oaken: "master_oaken",
+  master_hanaori: "master_hanaori",
+  master_ember: "master_ember",
 };
 
 // NPCs that have the full set of state dialogs (<npc>_choice_dialog_<state>); the others only have "challenge"
@@ -205,10 +215,21 @@ global.gymTrainerFullDialogs = [
   "champion_mizu_rematch",
   "super_boss_ceo",
   "super_boss_ceo_rematch",
+  "special_stefan",
+  "master_verity",
+  "master_willice",
+  "master_farm",
+  "master_lucian",
+  "master_darya",
+  "master_morimoto",
+  "master_oaken",
+  "master_hanaori",
+  "master_ember",
 ];
 
 // Configure counts per NPC and state; variant 0 is unsuffixed except for is_busy.
 const gymDialogVariants = {
+  special_stefan: { is_busy: 1 },
   super_boss_ceo: { challenge: 18, challenge_again: 27, locked: 8, missing_pokemon: 2, is_busy: 3, battle_start: 3, battle_won: 3, battle_lost: 3 },
   super_boss_ceo_rematch: { challenge: 4, missing_pokemon: 2, is_busy: 3, battle_won: 2, battle_lost: 2 },
   gym_leader_bug_shino: { challenge: 27 },
@@ -240,7 +261,8 @@ global.npcBattleKeys = global.npcBattleKeys || {};
 
 global.showGymDialog = (server, player, npcId, state) => {
   const npcVariants = gymDialogVariants[npcId] ||
-    (npcId.startsWith("elite_four_") || npcId.startsWith("champion_") ? eliteFourDialogVariants : {});
+    (npcId.startsWith("master_") ? { is_busy: 1 } :
+    npcId.startsWith("elite_four_") || npcId.startsWith("champion_") ? eliteFourDialogVariants : {});
   const variants = npcVariants[state] || (state === "is_busy" && !(npcId.startsWith("gym_leader_") && npcId.endsWith("_rematch")) ? 2 : 1);
   const variant = Math.floor(Math.random() * variants);
   const suffix = (state === "is_busy" && variants > 1) || variant > 0 ? `_${variant}` : "";
@@ -282,7 +304,7 @@ const getGymEncounterProgressState = (player, encounterId) => {
   var encounter = global.leagueConfig[encounterId];
   const repeatingChampionRematch = encounterId === "champion_rematch" && player.stages.has("challenging_e4_rematch");
   const gymRematch = encounterId.endsWith("_leader_rematch");
-  if (encounter.completedStage && player.stages.has(encounter.completedStage) && !repeatingChampionRematch && !gymRematch) return "completed";
+  if (encounter.completedStage && player.stages.has(encounter.completedStage) && !repeatingChampionRematch && !gymRematch && !encounterId.startsWith("master_")) return "completed";
   if (encounter.requiredStages && encounter.requiredStages.some((stage) => !player.stages.has(stage))) return "locked";
   return "ready";
 };
@@ -360,6 +382,7 @@ global.handleNpcGymTrainer = (e, level, server, target, player, npcId) => {
   if (onRematch && global.gymTrainerEncounters[`${npcId}_rematch`]) npcId = `${npcId}_rematch`;
   const encounterId = global.gymTrainerEncounters[npcId];
   if (!encounterId) return;
+  if (encounterId.startsWith("master_")) global.retryInitialLeagueRewards(player, encounterId);
   if (npcId !== "super_boss_ceo" && npcId !== "super_boss_ceo_rematch") {
     global.npcBattleTargets[String(player.uuid)] = String(target.getUuid());
     global.npcBattleKeys[String(player.uuid)] = npcId;
@@ -375,6 +398,8 @@ global.handleNpcGymTrainer = (e, level, server, target, player, npcId) => {
       : global.getGymEncounterState(player, encounterId);
     if (encounterState !== "ready") dialogState = encounterState;
     else if (encounterId === "super_boss_ceo" && player.stages.has("ceo_loss")) dialogState = "challenge_again";
+    else if (encounterId === "stefan" && player.stages.has("stefan_complete")) dialogState = "challenge_again";
+    else if (encounterId.startsWith("master_") && player.stages.has(global.leagueConfig[encounterId].completedStage)) dialogState = "challenge_again";
     else if (encounterId.endsWith("_leader_rematch") && player.stages.has(global.leagueConfig[encounterId].completedStage)) dialogState = "challenge_completed";
   }
   global.showGymDialog(server, player, npcId, dialogState);

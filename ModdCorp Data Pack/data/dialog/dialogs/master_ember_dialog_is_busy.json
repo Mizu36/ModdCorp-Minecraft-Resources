@@ -1,0 +1,11 @@
+{
+	"id": "master_ember_choice_dialog_is_busy",
+	"title": "master_ember is_busy",
+	"description": "dialog.npc.master_ember.dialog.is_busy.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.master_ember.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.master_ember.dialog.is_busy.line_0" }]
+	}]
+}

@@ -1,0 +1,11 @@
+{
+	"id": "special_stefan_choice_dialog_battle_lost",
+	"title": "special_stefan battle_lost",
+	"description": "dialog.npc.special_stefan.dialog.battle_lost.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.special_stefan.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.special_stefan.dialog.battle_lost.line_0" }]
+	}]
+}

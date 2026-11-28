@@ -146,7 +146,7 @@
         "count": 1
       },
       "numismatics_cost": 4096,
-      "stage_required": "stefan_battle_complete",
+      "stage_required": "stefan_complete",
       "unlock_description": "jei.society_trading.trainer_battle_remix",
       "trade_id": "record_shop_trainer_battle_remix"
     },

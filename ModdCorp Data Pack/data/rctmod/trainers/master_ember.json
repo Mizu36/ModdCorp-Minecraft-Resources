@@ -1,0 +1,197 @@
+{
+    "displayName": "Witch Ember",
+    "identity": "Witch Ember",
+    "team": [
+        {
+            "species": "cobblemon:hatterene",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "magicbounce",
+            "moveset": [
+                "calmmind",
+                "drainingkiss",
+                "psyshock",
+                "mysticalfire"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 204,
+                "special_attack": 52,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:colbur_berry"
+        },
+        {
+            "species": "cobblemon:alcremie",
+            "aspects": ["female", "cream-ruby_swirl"],
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "aromaveil",
+            "moveset": [
+                "acidarmor",
+                "drainingkiss",
+                "recover",
+                "psychic"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:mismagius",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "levitate",
+            "moveset": [
+                "nastyplot",
+                "shadowball",
+                "dazzlinggleam",
+                "mysticalfire"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:life_orb"
+        },
+        {
+            "species": "cobblemon:chandelure",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "flashfire",
+            "moveset": [
+                "shadowball",
+                "fireblast",
+                "energyball",
+                "trick"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_specs"
+        },
+        {
+            "species": "cobblemon:grimmsnarl",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "prankster",
+            "moveset": [
+                "reflect",
+                "lightscreen",
+                "spiritbreak",
+                "partingshot"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 4,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 252,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:light_clay"
+        },
+        {
+            "species": "cobblemon:hoopa",
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "magician",
+            "moveset": [
+                "shadowball",
+                "psychic",
+                "focusblast",
+                "nastyplot"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:life_orb"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

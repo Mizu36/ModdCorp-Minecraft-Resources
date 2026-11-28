@@ -1,0 +1,11 @@
+{
+	"id": "master_darya_choice_dialog_battle_lost",
+	"title": "master_darya battle_lost",
+	"description": "dialog.npc.master_darya.dialog.battle_lost.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.master_darya.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.master_darya.dialog.battle_lost.line_0" }]
+	}]
+}

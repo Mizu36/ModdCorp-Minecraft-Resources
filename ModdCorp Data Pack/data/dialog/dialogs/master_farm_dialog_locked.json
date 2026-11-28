@@ -1,0 +1,11 @@
+{
+	"id": "master_farm_choice_dialog_locked",
+	"title": "master_farm locked",
+	"description": "dialog.npc.master_farm.dialog.locked.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.master_farm.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.master_farm.dialog.locked.line_0" }]
+	}]
+}

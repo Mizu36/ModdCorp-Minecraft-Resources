@@ -1,0 +1,196 @@
+{
+    "displayName": "Priestess Verity",
+    "identity": "Priestess Verity",
+    "team": [
+        {
+            "species": "cobblemon:gardevoir",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "trace",
+            "moveset": [
+                "moonblast",
+                "psychic",
+                "focusblast",
+                "trick"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_scarf"
+        },
+        {
+            "species": "cobblemon:hatterene",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "magicbounce",
+            "moveset": [
+                "calmmind",
+                "drainingkiss",
+                "psyshock",
+                "mysticalfire"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 204,
+                "special_attack": 52,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:togekiss",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "serenegrace",
+            "moveset": [
+                "airslash",
+                "aurasphere",
+                "roost",
+                "nastyplot"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:heavy_duty_boots"
+        },
+        {
+            "species": "cobblemon:tsareena",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "queenlymajesty",
+            "moveset": [
+                "powerwhip",
+                "tripleaxel",
+                "knockoff",
+                "rapidspin"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:heavy_duty_boots"
+        },
+        {
+            "species": "cobblemon:cradily",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:calm",
+            "ability": "stormdrain",
+            "moveset": [
+                "stealthrock",
+                "gigadrain",
+                "recover",
+                "toxic"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 0,
+                "special_defence": 252,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_band"
+        },
+        {
+            "species": "cobblemon:tapufini",
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:calm",
+            "ability": "mistysurge",
+            "moveset": [
+                "moonblast",
+                "surf",
+                "calmmind",
+                "taunt"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 0,
+                "special_defence": 252,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

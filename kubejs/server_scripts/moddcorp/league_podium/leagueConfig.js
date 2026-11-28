@@ -1167,13 +1167,6 @@ global.leagueConfig = {
         rewardStages: ["gym_bug_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_bug_rematch_complete",
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (bug_leader_rematch blocked message)",
-        completedMessage:
-            "",
-
         rewardItems: [
             {
                 id: "simpletms:tr_lunge",
@@ -1196,13 +1189,6 @@ global.leagueConfig = {
         requiredStages: ["e4_complete"],
         rewardStages: ["gym_ground_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_ground_rematch_complete",
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (ground_leader_rematch blocked message)",
-        completedMessage:
-            "",
 
         rewardItems: [
             {
@@ -1227,13 +1213,6 @@ global.leagueConfig = {
         rewardStages: ["gym_water_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_water_rematch_complete",
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (water_leader_rematch blocked message)",
-        completedMessage:
-            "",
-
         rewardItems: [
             {
                 id: "simpletms:tr_liquidation",
@@ -1256,13 +1235,6 @@ global.leagueConfig = {
         requiredStages: ["e4_complete"],
         rewardStages: ["gym_poison_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_poison_rematch_complete",
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (poison_leader_rematch blocked message)",
-        completedMessage:
-            "",
 
         rewardItems: [
             {
@@ -1287,13 +1259,6 @@ global.leagueConfig = {
         rewardStages: ["gym_fire_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_fire_rematch_complete",
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (fire_leader_rematch blocked message)",
-        completedMessage:
-            "",
-
         rewardItems: [
             {
                 id: "simpletms:tr_lavaplume",
@@ -1316,13 +1281,6 @@ global.leagueConfig = {
         requiredStages: ["e4_complete"],
         rewardStages: ["gym_electric_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_electric_rematch_complete",
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (electric_leader_rematch blocked message)",
-        completedMessage:
-            "",
 
         rewardItems: [
             {
@@ -1347,13 +1305,6 @@ global.leagueConfig = {
         rewardStages: ["gym_ice_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_ice_rematch_complete",
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (ice_leader_rematch blocked message)",
-        completedMessage:
-            "",
-
         rewardItems: [
             {
                 id: "simpletms:tr_iciclecrash",
@@ -1376,13 +1327,6 @@ global.leagueConfig = {
         requiredStages: ["e4_complete"],
         rewardStages: ["gym_normal_rematch_complete", "first_rematch_complete"],
         completedStage: "gym_normal_rematch_complete",
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (normal_leader_rematch blocked message)",
-        completedMessage:
-            "",
 
         rewardItems: [
             {
@@ -1408,13 +1352,6 @@ global.leagueConfig = {
         completedStage: "e4_one_complete",
         removeStagesOnLoss: ["challenging_e4_rematch"],
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (e4_one_rematch blocked message)",
-        completedMessage:
-            "",
-
         moneyReward: 7500,
         moneyLoss: 1000,
 
@@ -1431,13 +1368,6 @@ global.leagueConfig = {
         rewardStages: ["e4_two_complete"],
         completedStage: "e4_two_complete",
         removeStagesOnLoss: ["challenging_e4_rematch", "e4_one_complete"],
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (e4_two_rematch blocked message)",
-        completedMessage:
-            "",
 
         moneyReward: 7500,
         moneyLoss: 1000,
@@ -1456,13 +1386,6 @@ global.leagueConfig = {
         completedStage: "e4_three_complete",
         removeStagesOnLoss: ["challenging_e4_rematch", "e4_one_complete", "e4_two_complete"],
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (e4_three_rematch blocked message)",
-        completedMessage:
-            "",
-
         moneyReward: 7500,
         moneyLoss: 1000,
 
@@ -1479,13 +1402,6 @@ global.leagueConfig = {
         rewardStages: ["e4_four_complete"],
         completedStage: "e4_four_complete",
         removeStagesOnLoss: ["challenging_e4_rematch", "e4_one_complete", "e4_two_complete", "e4_three_complete"],
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (e4_four_rematch blocked message)",
-        completedMessage:
-            "",
 
         moneyReward: 7500,
         moneyLoss: 1000,
@@ -1504,13 +1420,6 @@ global.leagueConfig = {
         removeStages: ["e4_one_complete", "e4_two_complete", "e4_three_complete", "e4_four_complete", "challenging_e4_rematch"],
         completedStage: "e4_rematch_complete",
         removeStagesOnLoss: ["challenging_e4_rematch", "e4_one_complete", "e4_two_complete", "e4_three_complete", "e4_four_complete"],
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (champion_rematch blocked message)",
-        completedMessage:
-            "",
 
         moneyReward: 15000,
         moneyLoss: 1000,
@@ -1682,29 +1591,357 @@ global.leagueConfig = {
     // Master & Special Trainers
     //==============================================
 
-    stefan: {
+    stefan: { //kuromori, shiromori
 
-        trainerId: "stefan",
+        trainerId: "special_stefan",
         displayName: "Stefan",
+        maxPlayerLevel: 50,
 
+        requiredStages: ["e4_complete"],
         rewardStages: ["stefan_complete"],
-        completedStage: "stefan_complete",
 
         moneyReward: 5000,
-        moneyLoss: 2500,
+        moneyLoss: 1250,
 
         battle_music: ["moddcorp:trainer_battle_remix_full"]
     },
 
-    master_sploobus: { //PLACEHOLDER
+    master_verity: { //stillwater, church priestess, female
 
-        trainerId: "master_sploobus",
-        displayName: "Sploobus",
+        trainerId: "master_verity",
+        displayName: "Verity",
+        maxPlayerLevel: 50,
 
-        rewardStages: ["master_sploobus_complete", "first_expert_battle"],
-        completedStage: "master_sploobus_complete",
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_verity_complete", "first_expert_battle"],
+        completedStage: "master_verity_complete",
 
-        moneyReward: 5000,
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_moonblast",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:ralts",
+            gender: "MALE",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_willice: { //silk basin, crazy ice guy, male
+        trainerId: "master_willice",
+        displayName: "Willice",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_willice_complete", "first_expert_battle"],
+        completedStage: "master_willice_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_stickyweb",
+                count: 1
+            },
+            {
+                id: "refurbished_furniture:light_stove",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:glimmet",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_farm: { //farmville, farmerman, gift level 5 perfect ivs mudbray, male
+
+        trainerId: "master_farm",
+        displayName: "Mr. Farm",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_farm_complete", "first_expert_battle"],
+        completedStage: "master_farm_complete",
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        initialRewardItems: [
+            {
+                id: "whimsy_deco:orange_lawn_mower",
+                count: 1,
+            },
+            {
+                id: "simpletms:tm_bodypress",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:mudbray",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_lucian: { //archi, resort owner, male
+
+        trainerId: "master_lucian",
+        displayName: "Lucian",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_lucian_complete", "first_expert_battle"],
+        completedStage: "master_lucian_complete",
+
+        initialRewardItems: [
+            {
+                id: "cobblemon:relic_coin",
+                count: 50,
+            },
+            {
+                id: "simpletms:tm_flipturn",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:gimmighoul",
+            attributes: ["roaming"],
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_darya: { //jewel of the desert, desert explorer, female
+
+        trainerId: "master_darya",
+        displayName: "Darya",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_darya_complete", "first_expert_battle"],
+        completedStage: "master_darya_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_earthquake",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:trapinch",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_morimoto: { //kuromori, shiromori, grass and fighting guru, male //might not work, check if urshifurs works later for pokemon 5
+        trainerId: "master_morimoto",
+        displayName: "Morimoto",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_morimoto_complete", "first_expert_battle"],
+        completedStage: "master_morimoto_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_shadowclaw",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:poltchageist",
+            attributes: ["artisan"],
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_oaken: { //polaris, lumberjack, male
+
+        trainerId: "master_oaken",
+        displayName: "Oaken",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_oaken_complete", "first_expert_battle"],
+        completedStage: "master_oaken_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_icespinner",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:scyther",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_hanaori: { //stratos, oiran, female
+
+        trainerId: "master_hanaori",
+        displayName: "Oiran Hanaori",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_hanaori_complete", "first_expert_battle"],
+        completedStage: "master_hanaori_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_dazzlinggleam",
+                count: 1
+            },
+            {
+                id: "cobblemon:prism_scale",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:feebas",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
+        moneyLoss: 2500,
+
+        battle_music: ["moddcorp:expert_battle_full"]
+    },
+
+    master_ember: { //antares, witches slightly cooler sister, female
+
+        trainerId: "master_ember",
+        displayName: "Ember",
+        maxPlayerLevel: 50,
+
+        requiredStages: ["e4_complete"],
+        rewardStages: ["master_ember_complete", "first_expert_battle"],
+        completedStage: "master_ember_complete",
+
+        initialRewardItems: [
+            {
+                id: "simpletms:tm_psychic",
+                count: 1
+            }
+        ],
+
+        initialRewardPokemon: {
+            id: "cobblemon:milcery",
+            level: 5,
+            ivs: {
+                hp: 31,
+                attack: 31,
+                defence: 31,
+                special_attack: 31,
+                special_defence: 31,
+                speed: 31
+            }
+        },
+
+        moneyReward: 10000,
         moneyLoss: 2500,
 
         battle_music: ["moddcorp:expert_battle_full"]
@@ -1716,12 +1953,9 @@ global.leagueConfig = {
 
     ado_cameo: {
 
-        trainerId: "battle_dojo_ado",
+        trainerId: "cameo_ado",
         displayName: "Ado",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_ado_complete"],
-        completedStage: "battle_dojo_ado_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1732,18 +1966,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:ado_battle_full"],
     },
 
     giovanni_cameo: {
 
-        trainerId: "battle_dojo_giovanni",
+        trainerId: "cameo_giovanni",
         displayName: "Giovanni",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_giovanni_complete"],
-        completedStage: "battle_dojo_giovanni_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1754,18 +1983,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:giovanni_battle_full"],
     },
 
     archie_cameo: {
 
-        trainerId: "battle_dojo_archie",
+        trainerId: "cameo_archie",
         displayName: "Archie",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_archie_complete"],
-        completedStage: "battle_dojo_archie_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1776,18 +2000,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:archmax_battle_full"],
     },
 
     maxie_cameo: {
 
-        trainerId: "battle_dojo_maxie",
+        trainerId: "cameo_maxie",
         displayName: "Maxie",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_maxie_complete"],
-        completedStage: "battle_dojo_maxie_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1798,18 +2017,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:archmax_battle_full"],
     },
 
     evice_cameo: {
 
-        trainerId: "battle_dojo_evice",
+        trainerId: "cameo_evice",
         displayName: "Evice",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_evice_complete"],
-        completedStage: "battle_dojo_evice_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1820,18 +2034,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:evice_battle_full"],
     },
 
     greevil_cameo: {
 
-        trainerId: "battle_dojo_greevil",
+        trainerId: "cameo_greevil",
         displayName: "Greevil",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_greevil_complete"],
-        completedStage: "battle_dojo_greevil_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1842,18 +2051,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:greevil_battle_full"],
     },
 
     cyrus_cameo: {
 
-        trainerId: "battle_dojo_cyrus",
+        trainerId: "cameo_cyrus",
         displayName: "Cyrus",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_cyrus_complete"],
-        completedStage: "battle_dojo_cyrus_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1864,18 +2068,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:cyrus_battle_full"],
     },
 
     ghetsis_cameo: {
 
-        trainerId: "battle_dojo_ghetsis",
+        trainerId: "cameo_ghetsis",
         displayName: "Ghetsis",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_ghetsis_complete"],
-        completedStage: "battle_dojo_ghetsis_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1886,18 +2085,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:ghetsis_battle_full"],
     },
 
     n_cameo: {
 
-        trainerId: "battle_dojo_n",
+        trainerId: "cameo_n",
         displayName: "N",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_n_complete"],
-        completedStage: "battle_dojo_n_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1908,18 +2102,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:n_battle_full"],
     },
 
     lysandre_cameo: {
 
         trainerId: "battle_dojo_lysandre",
         displayName: "Lysandre",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_lysandre_complete"],
-        completedStage: "battle_dojo_lysandre_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1930,18 +2119,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:lysandre_battle_full"],
     },
 
     guzma_cameo: {
 
         trainerId: "battle_dojo_guzma",
         displayName: "Guzma",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_guzma_complete"],
-        completedStage: "battle_dojo_guzma_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1952,18 +2136,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:guzma_battle_full"],
     },
 
     lusamine_cameo: {
 
         trainerId: "battle_dojo_lusamine",
         displayName: "Lusamine",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_lusamine_complete"],
-        completedStage: "battle_dojo_lusamine_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1974,18 +2153,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:lusamine_battle_full"],
     },
 
     rose_cameo: {
 
         trainerId: "battle_dojo_rose",
         displayName: "Chairman Rose",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_rose_complete"],
-        completedStage: "battle_dojo_rose_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -1996,18 +2170,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:rose_battle_full"],
     },
 
     sada_cameo: {
 
         trainerId: "battle_dojo_sada",
         displayName: "Sada",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_sada_complete"],
-        completedStage: "battle_dojo_sada_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -2018,18 +2187,13 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:sada_battle_full"],
     },
 
     turo_cameo: {
 
         trainerId: "battle_dojo_turo",
         displayName: "Turo",
-        averageAboveLevel: 55,
-
-        rewardStages: ["battle_dojo_turo_complete"],
-        completedStage: "battle_dojo_turo_complete",
+        maxPlayerLevel: 50,
 
         lockedMessage:
             "",
@@ -2040,7 +2204,5 @@ global.leagueConfig = {
 
         moneyReward: 3000,
         moneyLoss: 696,
-
-        battle_music: ["moddcorp:turo_battle_full"],
     }
 };

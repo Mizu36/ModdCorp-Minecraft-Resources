@@ -1,0 +1,200 @@
+{
+    "displayName": "Guru Morimoto",
+    "identity": "Guru Morimoto",
+    "team": [
+        {
+            "species": "cobblemon:shiftry",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "earlybird",
+            "moveset": [
+                "leafblade",
+                "knockoff",
+                "suckerpunch",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:sinistcha",
+            "aspects": ["genderless", "masterpiece"],
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "hospitality",
+            "moveset": [
+                "matchagotcha",
+                "shadowball",
+                "strengthsap",
+                "calmmind"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:decidueye",
+            "aspects": ["male", "hisuian"],
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "scrappy",
+            "moveset": [
+                "triplearrow",
+                "leafblade",
+                "bravebird",
+                "uturn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_band"
+        },
+        {
+            "species": "cobblemon:kingambit",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "supremeoverlord",
+            "moveset": [
+                "kowtowcleave",
+                "suckerpunch",
+                "ironhead",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:black_glasses"
+        },
+        {
+            "species": "cobblemon:urshifu",
+            "aspects": ["male", "rapid-strike"],
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "unseenfist",
+            "moveset": [
+                "surgingstrikes",
+                "closecombat",
+                "aquajet",
+                "uturn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:mystic_water"
+        },
+        {
+            "species": "cobblemon:zoroark",
+            "aspects": ["female", "hisui"],
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "illusion",
+            "moveset": [
+                "shadowball",
+                "hypervoice",
+                "flamethrower",
+                "nastyplot"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:focus_sash"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

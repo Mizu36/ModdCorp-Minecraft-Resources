@@ -1,0 +1,197 @@
+{
+    "displayName": "Lumberjack Oaken",
+    "identity": "Lumberjack Oaken",
+    "team": [
+        {
+            "species": "cobblemon:kleavor",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "sharpness",
+            "moveset": [
+                "stoneaxe",
+                "xscissor",
+                "closecombat",
+                "uturn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:heavy_duty_boots"
+        },
+        {
+            "species": "cobblemon:abomasnow",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "snowwarning",
+            "moveset": [
+                "auroraveil",
+                "blizzard",
+                "gigadrain",
+                "earthpower"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:icy_rock"
+        },
+        {
+            "species": "cobblemon:cetitan",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "slushrush",
+            "moveset": [
+                "icespinner",
+                "earthquake",
+                "liquidation",
+                "iceshard"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:life_orb"
+        },
+        {
+            "species": "cobblemon:conkeldurr",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "guts",
+            "moveset": [
+                "drainpunch",
+                "machpunch",
+                "facade",
+                "knockoff"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:flame_orb"
+        },
+        {
+            "species": "cobblemon:sawsbuck",
+            "aspects": ["female", "winter"],
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "sapsipper",
+            "moveset": [
+                "hornleech",
+                "doubleedge",
+                "jumpkick",
+                "megahorn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_scarf"
+        },
+        {
+            "species": "cobblemon:chienpao",
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "swordofruin",
+            "moveset": [
+                "iciclecrash",
+                "crunch",
+                "sacredsword",
+                "iceshard"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:focus_sash"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

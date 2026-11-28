@@ -1,0 +1,11 @@
+{
+	"id": "master_morimoto_choice_dialog_battle_lost",
+	"title": "master_morimoto battle_lost",
+	"description": "dialog.npc.master_morimoto.dialog.battle_lost.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.master_morimoto.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.master_morimoto.dialog.battle_lost.line_0" }]
+	}]
+}

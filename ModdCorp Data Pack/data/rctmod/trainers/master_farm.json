@@ -1,0 +1,197 @@
+{
+    "displayName": "Mr. Farm",
+    "identity": "Mr. Farm",
+    "team": [
+        {
+            "species": "cobblemon:mudsdale",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:impish",
+            "ability": "stamina",
+            "moveset": [
+                "earthquake",
+                "bodypress",
+                "heavyslam",
+                "stealthrock"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:miltank",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:impish",
+            "ability": "thickfat",
+            "moveset": [
+                "milkdrink",
+                "bodypress",
+                "thunderwave",
+                "knockoff"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 0,
+                "special_defence": 252,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:rocky_helmet"
+        },
+        {
+            "species": "cobblemon:ursaluna",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "guts",
+            "moveset": [
+                "facade",
+                "headlongrush",
+                "earthquake",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:flame_orb"
+        },
+        {
+            "species": "cobblemon:dubwool",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:impish",
+            "ability": "fluffy",
+            "moveset": [
+                "cottonguard",
+                "bodypress",
+                "rest",
+                "sleeptalk"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:rillaboom",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "grassysurge",
+            "moveset": [
+                "grassyglide",
+                "woodhammer",
+                "knockoff",
+                "uturn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_band"
+        },
+        {
+            "species": "cobblemon:rotom",
+            "aspects": ["genderless", "mow"],
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "levitate",
+            "moveset": [
+                "leafstorm",
+                "thunderbolt",
+                "voltswitch",
+                "trick"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_scarf"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

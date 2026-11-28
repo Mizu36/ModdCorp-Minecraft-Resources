@@ -1,0 +1,11 @@
+{
+	"id": "special_stefan_choice_dialog_locked",
+	"title": "special_stefan locked",
+	"description": "dialog.npc.special_stefan.dialog.locked.line_0",
+	"entries": [{
+		"id": "start",
+		"speaker": { "translate": "dialog.npc.special_stefan.name", "color": "white" },
+		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"text": [{ "translate": "dialog.npc.special_stefan.dialog.locked.line_0" }]
+	}]
+}

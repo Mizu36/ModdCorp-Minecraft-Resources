@@ -1,0 +1,196 @@
+{
+    "displayName": "Explorer Darya",
+    "identity": "Explorer Darya",
+    "team": [
+        {
+            "species": "cobblemon:hippowdon",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:impish",
+            "ability": "sandstream",
+            "moveset": [
+                "earthquake",
+                "stealthrock",
+                "slackoff",
+                "whirlwind"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 252,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:leftovers"
+        },
+        {
+            "species": "cobblemon:excadrill",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "sandrush",
+            "moveset": [
+                "earthquake",
+                "ironhead",
+                "rapidspin",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:life_orb"
+        },
+        {
+            "species": "cobblemon:flygon",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "levitate",
+            "moveset": [
+                "earthquake",
+                "outrage",
+                "uturn",
+                "stoneedge"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:choice_scarf"
+        },
+        {
+            "species": "cobblemon:cacturne",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "sandveil",
+            "moveset": [
+                "suckerpunch",
+                "seedbomb",
+                "knockoff",
+                "spikes"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 252,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 4,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:black_glasses"
+        },
+        {
+            "species": "cobblemon:sigilyph",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "magicguard",
+            "moveset": [
+                "psychic",
+                "airslash",
+                "heatwave",
+                "roost"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 252,
+                "special_defence": 0,
+                "speed": 252
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:life_orb"
+        },
+        {
+            "species": "cobblemon:regirock",
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:careful",
+            "ability": "clearbody",
+            "moveset": [
+                "stoneedge",
+                "bodypress",
+                "curse",
+                "rest"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 252,
+                "attack": 0,
+                "defence": 4,
+                "special_attack": 0,
+                "special_defence": 252,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "cobblemon:chesto_berry"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}
