@@ -35,7 +35,7 @@
         {
             "species": "cobblemon:chingling",
             "gender": "FEMALE",
-            "level": 100,
+            "level": 50,
             "nature": "cobblemon:bold",
             "ability": "levitate",
             "moveset": [
@@ -97,7 +97,7 @@
         {
             "species": "cobblemon:chingling",
             "gender": "FEMALE",
-            "level": 100,
+            "level": 50,
             "nature": "cobblemon:bold",
             "ability": "levitate",
             "moveset": [
