@@ -475,16 +475,11 @@ global.handleLeagueLoss = function(player, amount) {
 
     }
 
-    player.getServer().runCommandSilent(
-        global.getEmbersTextAPICommand(
-            player.username,
-            `{anchor:"TOP_LEFT",background:1,color:"#FFFFFF",size:1,offsetY:36,offsetX:6,typewriter:1,align:"TOP_LEFT"}`,
-            160,
-            Text.translatable(
-                "sunlit_cobblemon.loss.fee",
-                global.formatPrice(amount.toFixed())
-            ).toJson()
-        )
+    player.setStatusMessage(
+        Text.translatable(
+            "sunlit_cobblemon.loss.fee",
+            global.formatPrice(amount.toFixed())
+        ).red()
     );
 
 };

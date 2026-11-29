@@ -40,12 +40,12 @@ global.handleLeagueInteraction = function(player, server, blockData, e){
         return;
     }
     if (encounter.gymCompletedMessage && encounter.gymCompletedStage && player.stages.has(encounter.gymCompletedStage)) {
-        server.runCommandSilent(global.getEmbersTextAPICommand(player.username, global.animalMessageSettings, 80, Text.of(encounter.gymCompletedMessage).toJson()));
+        player.setStatusMessage(Text.of(encounter.gymCompletedMessage));
         e.cancel();
         return;
     }
     if (encounter.completedStage && player.stages.has(encounter.completedStage)) {
-        server.runCommandSilent(global.getEmbersTextAPICommand(player.username, global.animalMessageSettings, 80, Text.of(encounter.completedMessage).toJson()));
+        player.setStatusMessage(Text.of(encounter.completedMessage));
         e.cancel();
         return;
     }
@@ -53,7 +53,7 @@ global.handleLeagueInteraction = function(player, server, blockData, e){
         for (let i = 0; i < encounter.blockedStages.length; i++) {
             let stage = encounter.blockedStages[i];
             if (player.stages.has(stage)) {
-                server.runCommandSilent(global.getEmbersTextAPICommand(player.username, global.animalMessageSettings, 80, Text.of(encounter.blockedMessage).toJson()));
+                player.setStatusMessage(Text.of(encounter.blockedMessage));
                 e.cancel();
                 return;
             }
@@ -63,7 +63,7 @@ global.handleLeagueInteraction = function(player, server, blockData, e){
         for (let i = 0; i < encounter.requiredStages.length; i++) {
             let stage = encounter.requiredStages[i];
             if (!player.stages.has(stage)) {
-                server.runCommandSilent(global.getEmbersTextAPICommand(player.username, global.animalMessageSettings, 80, Text.of(encounter.lockedMessage).toJson()));
+                player.setStatusMessage(Text.of(encounter.lockedMessage));
                 e.cancel();
                 return;
             }
