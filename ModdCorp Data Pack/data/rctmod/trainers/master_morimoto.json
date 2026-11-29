@@ -73,7 +73,7 @@
             "nature": "cobblemon:adamant",
             "ability": "scrappy",
             "moveset": [
-                "triplearrow",
+                "triplearrows",
                 "leafblade",
                 "bravebird",
                 "uturn"
@@ -162,7 +162,7 @@
         },
         {
             "species": "cobblemon:zoroark",
-            "aspects": ["female", "hisui"],
+            "aspects": ["female", "hisuian"],
             "gender": "FEMALE",
             "level": 50,
             "nature": "cobblemon:timid",
