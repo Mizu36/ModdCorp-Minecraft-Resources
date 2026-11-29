@@ -19,7 +19,7 @@ const eliteFourGauntletRounds = [
     { npcId: "champion_mizu", model: "humanoid_slim", encounterId: "champion_gauntlet"}
 ];
 
-const fullLeagueGauntletRounds = [...gymGauntletRounds, ...eliteFourGauntletRounds];
+const fullLeagueGauntletRounds = gymGauntletRounds.concat(eliteFourGauntletRounds);
 
 const GAUNTLET_MODES = {
     gyms: { rounds: gymGauntletRounds, label: "Gym Gauntlet", stages: ["gym_leader_rematch_gauntlet_complete"] },
