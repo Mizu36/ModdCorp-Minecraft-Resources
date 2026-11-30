@@ -8,16 +8,17 @@ global.leaderBattleMusic =  ["moddcorp:gym_leader_battle_full"];
 global.legendaryPokemon = [
     "articuno", "zapdos", "moltres", "mewtwo", "mew",
     "raikou", "entei", "suicune", "lugia", "hooh", "celebi",
-    "regirock", "regice", "registeel", "latias", "latios", "kyogre", "groudon", "rayquaza",
-    "uxie", "mesprit", "azelf", "dialga", "palkia", "heatran", "regigigas", "giratina", "cresselia",
-    "cobalion", "terrakion", "virizion", "tornadus", "thundurus", "landorus", "reshiram", "zekrom", "kyurem",
-    "xerneas", "yveltal", "zygarde",
-    "typenull", "silvally", "tapukoko", "tapulele", "tapubulu", "tapufini",
-    "cosmog", "cosmoem", "solgaleo", "lunala", "necrozma",
-    "zacian", "zamazenta", "eternatus", "kubfu", "urshifu", "regieleki", "regidrago",
+    "regirock", "regice", "registeel", "latias", "latios", "kyogre", "groudon", "rayquaza", "jirachi", "deoxys", "phione", "manaphy",
+    "uxie", "mesprit", "azelf", "dialga", "palkia", "heatran", "regigigas", "giratina", "cresselia", "darkrai", "shaymin", "arceus",
+    "cobalion", "terrakion", "virizion", "tornadus", "thundurus", "landorus", "reshiram", "zekrom", "kyurem", "victini", "keldeo", "meloetta", "genesect",
+    "xerneas", "yveltal", "zygarde", "diancie", "hoopa", "volcanion",
+    "typenull", "silvally", "tapukoko", "tapulele", "tapubulu", "tapufini", "magearna",
+    "cosmog", "cosmoem", "solgaleo", "lunala", "necrozma", "marshadow",
+    "nihilego", "buzzwole", "pheromosa", "xurkitree", "celesteela", "kartana", "guzzlord", "poipole", "naganadel", "stakataka", "blacephalon",
+    "zacian", "zamazenta", "eternatus", "kubfu", "urshifu", "regieleki", "regidrago", "zeraora", "meltan", "melmetal",
     "glastrier", "spectrier", "calyrex", "enamorus",
     "wochien", "chienpao", "tinglu", "chiyu", "koraidon", "miraidon",
-    "ogerpon", "terapagos", "okidogi", "munkidori", "fezandipiti"
+    "ogerpon", "terapagos", "okidogi", "munkidori", "fezandipiti", "zarude", "pecharunt"
 ];
 
 //==================================================
@@ -43,7 +44,7 @@ global.runMusicForEncounter = function(player){
     let music = getRandomSong(false);
     Utils.server.runCommandSilent("stopsound " + player.username + " music");
     Utils.server.runCommandSilent("stopsound " + player.username + " record");
-    Utils.server.runCommandSilent("execute at " + player.username + " run playsound " + music + " record " + player.username + " ~ ~ ~");
+    global.playBattleMusic(player, music);
 }
 
 global.isWildLegendaryBattle = function(battle) {
@@ -63,7 +64,7 @@ global.runMusicForWildEncounter = function(player, battle) {
     let music = musicList[Math.floor(Math.random() * musicList.length)];
     Utils.server.runCommandSilent("stopsound " + player.username + " music");
     Utils.server.runCommandSilent("stopsound " + player.username + " record");
-    Utils.server.runCommandSilent("execute at " + player.username + " run playsound " + music + " record " + player.username + " ~ ~ ~");
+    global.playBattleMusic(player, music);
 };
 
 global.runMusicForPlayerBattle = function(players) {
@@ -71,7 +72,7 @@ global.runMusicForPlayerBattle = function(players) {
     players.forEach((player) => {
         Utils.server.runCommandSilent("stopsound " + player.username + " music");
         Utils.server.runCommandSilent("stopsound " + player.username + " record");
-        Utils.server.runCommandSilent("execute at " + player.username + " run playsound " + music + " record " + player.username + " ~ ~ ~");
+        global.playBattleMusic(player, music);
     });
 };
 
@@ -91,12 +92,10 @@ global.runMusicForLeagueEncounter = function(player, encounterId) {
     
     if (encounter.battle_music && encounter.battle_music.length > 0) {
         let music = encounter.battle_music[Math.floor(Math.random() * encounter.battle_music.length)];
-        command = global.expandLeagueCommand("execute at %player% run playsound " + music + " record %player% ~ ~ ~", player, encounterId);
-        Utils.server.runCommandSilent(command);
+        global.playBattleMusic(player, music);
     } else {
         let music = getRandomSong(encounter.isLeader);
-        command = global.expandLeagueCommand("execute at %player% run playsound " + music + " record %player% ~ ~ ~", player, encounterId);
-        Utils.server.runCommandSilent(command);
+        global.playBattleMusic(player, music);
     }
 }
 
