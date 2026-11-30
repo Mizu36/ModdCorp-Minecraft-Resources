@@ -12,6 +12,26 @@ const getTrainerLevel = (player) => {
 // Battles started from NPC dialogs (/moddcorpbattle) have no trainer entity,
 // so the encounter is tracked per player and a stand-in "trainer" is used.
 global.pendingNpcBattles = global.pendingNpcBattles || {};
+// Player uuid -> {battle, npc, lastTurn, lastProgressAt, warned}; polled by npcBattleWatchdog.js
+global.npcBattleWatch = global.npcBattleWatch || {};
+
+// Frees the NPC and clears state after a player forfeits, flees or is removed from an NPC battle
+global.cleanupFledNpcBattle = (p) => {
+  delete global.npcBattleWatch[String(p.uuid)];
+  global.queuePlayerLevelCapRecovery(p.getServer(), p);
+  Utils.server.runCommandSilent("stopsound " + p.username + " music");
+  Utils.server.runCommandSilent("stopsound " + p.username + " record");
+
+  let pending = global.pendingNpcBattles[String(p.uuid)];
+  if (pending && pending.started) {
+    delete global.pendingNpcBattles[String(p.uuid)];
+    if (pending.gymGauntlet) {
+      global.finishGymGauntletBattle(p.getServer(), p, false);
+      return;
+    }
+    global.handleLeagueBattleEnd(p, pending.encounterId);
+  }
+};
 
 const safeEntity = (actor) => {
   try {
@@ -307,6 +327,18 @@ StartupEvents.postInit((init) => {
       return;
     }
 
+    let npcEntity = trainer || null;
+    e.battle.getActors().forEach((actor) => {
+      if (!npcEntity && String(actor.getType()) === "NPC") npcEntity = safeEntity(actor);
+    });
+    global.npcBattleWatch[String(player.uuid)] = {
+      battle: e.battle,
+      npc: npcEntity,
+      lastTurn: -1,
+      lastProgressAt: Date.now(),
+      warned: false,
+    };
+
     let encounterId;
     if (trainer) {
       encounterId = trainer.persistentData.encounterId;
@@ -350,21 +382,7 @@ StartupEvents.postInit((init) => {
   // Forfeits/flees don't fire a victory event, so clear the pending NPC battle here to free the NPC
   try {
     $CobblemonEvents.BATTLE_FLED.subscribe("normal", (e) => {
-      e.battle.getPlayers().forEach((p) => {
-        global.queuePlayerLevelCapRecovery(p.getServer(), p);
-        Utils.server.runCommandSilent("stopsound " + p.username + " music");
-        Utils.server.runCommandSilent("stopsound " + p.username + " record");
-
-        let pending = global.pendingNpcBattles[String(p.uuid)];
-        if (pending && pending.started) {
-          delete global.pendingNpcBattles[String(p.uuid)];
-          if (pending.gymGauntlet) {
-            global.finishGymGauntletBattle(p.getServer(), p, false);
-            return;
-          }
-          global.handleLeagueBattleEnd(p, pending.encounterId);
-        }
-      });
+      e.battle.getPlayers().forEach((p) => global.cleanupFledNpcBattle(p));
     });
   } catch (err) {
     console.warn("[NPC BATTLE] could not subscribe to BATTLE_FLED: " + err);
