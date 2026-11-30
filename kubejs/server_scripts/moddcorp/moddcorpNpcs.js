@@ -588,6 +588,10 @@ global.handleNpcRecord = (e, level, server, player) => {
   }
 };
 
+global.handleNpcMayor = (e, level, server, player) => {
+  server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} mayor_nyle_choice_dialog_greeting`);
+};
+
 global.travelToLocation = (server, player, npc, location) => {
   server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} ${npc}_unique_traveling`);
   server.runCommandSilent(`tp ${player.getUuid()} ${locationCoords[location].x} ${locationCoords[location].y} ${locationCoords[location].z}`);

@@ -42,26 +42,23 @@ const npcMap = new Map([
   ["master_darya", "humanoid_slim/master_darya"],
   ["master_ember", "humanoid_slim/master_ember"],
   ["master_hanaori", "humanoid_slim/master_hanaori"],
-  ["master_verity", "humanoid_slim/master_verity"]
+  ["master_verity", "humanoid_slim/master_verity"],
+  ["mayor_nyle", "humanoid_slim/mayor_nyle"]
 ]);
 global.villagerHomeTypes = Array.from(npcMap.keys());
 const specialHomeTypes = ["nurse", "clerk", "shipmaster", "aviator", "subway", "league", "record", "gym_bug_trainer", "gym_leader_bug_shino",
   "gym_leader_electric_voltaire", "gym_leader_fire_tim", "gym_leader_ground_ashley", "gym_leader_ice_glacia",
   "gym_leader_normal_maddie", "gym_leader_poison_kinoko", "gym_leader_water_kamiya", "elite_four_dragon_ragnar",
   "elite_four_steel_silas", "elite_four_ghost_acerola", "elite_four_grass_chigusa", "champion_mizu", "ceo", "ceo_battle", "special_stefan",
-  "master_farm", "master_lucian", "master_morimoto", "master_oaken", "master_willice", "master_darya", "master_ember", "master_hanaori", "master_verity"];
+  "master_farm", "master_lucian", "master_morimoto", "master_oaken", "master_willice", "master_darya", "master_ember", "master_hanaori", "master_verity", "mayor_nyle"];
+const BoundNpcUUID = Java.loadClass("java.util.UUID");
 const getBoundNpc = (level, block, boundNpc) => {
-  let nearbyNPCs = level.getLevel()
-    .getServer()
-    .getEntities()
-    .filter((entityType) => entityType.type === "easy_npc:humanoid" || entityType.type === "easy_npc:humanoid_slim");
-  let foundNpc = -1;
-  nearbyNPCs.forEach((e) => {
-    if (e.getUuid().toString() === boundNpc) {
-      foundNpc = e;
-    }
-  });
-  return foundNpc;
+  try {
+    let found = level.getEntity(BoundNpcUUID.fromString(String(boundNpc)));
+    return found && (found.type === "easy_npc:humanoid" || found.type === "easy_npc:humanoid_slim") ? found : -1;
+  } catch (err) {
+    return -1; // boundNpc missing or not a valid UUID
+  }
 };
 
 BlockEvents.placed("society:villager_home", (e) => {

@@ -47,6 +47,8 @@ const handleNpc = (e, npcId, level, server, target, player, item) => {
         global.handleNpcClerk(e, level, server, player);
     } else if (npcId === "record") {
         global.handleNpcRecord(e, level, server, player);
+    } else if (npcId === "mayor_nyle") {
+        global.handleNpcMayor(e, level, server, player);
     } else if (npcId === "shipmaster") {
         global.handleNpcShipmaster(e, level, server, target, player);
     } else if (npcId === "aviator") {

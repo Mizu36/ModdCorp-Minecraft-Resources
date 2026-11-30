@@ -1,0 +1,452 @@
+{
+	"id": "mayor_nyle_choice_dialog_greeting",
+	"title": "mayor_nyle greeting",
+	"description": "dialog.npc.mayor_nyle.dialog.greeting.line_0",
+	"allowClose": false,
+	"entries": [
+		{
+			"id": "greeting",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.greeting.line_0"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.greeting.option_0"
+					},
+					"target": "rules",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.greeting.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "rules",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.rules.line_0"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.rules.option_0"
+					},
+					"target": "section_1",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.rules.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_1.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_1_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_1.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_1_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_1.line_2"
+				}
+			]
+		},
+		{
+			"id": "section_1_3",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_1.line_3"
+				}
+			]
+		},
+		{
+			"id": "section_1_4",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_1.line_4"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_1.option_0"
+					},
+					"target": "section_2",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_1.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_2.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_2_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_2.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_2_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_2.line_2"
+				}
+			]
+		},
+		{
+			"id": "section_2_3",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_2.line_3"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_2.option_0"
+					},
+					"target": "section_3",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_2.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_3",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_3.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_3_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_3.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_3_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_3.line_2"
+				}
+			]
+		},
+		{
+			"id": "section_3_3",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_3.line_3"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_3.option_0"
+					},
+					"target": "section_4",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_3.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_4",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_4.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_4_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_4.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_4_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_4.line_2"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_4.option_0"
+					},
+					"target": "section_5",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_4.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_5",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_5.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_5_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_5.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_5_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_5.line_2"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_5.option_0"
+					},
+					"target": "section_6",
+					"command": []
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_5.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "section_6",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_6.line_0"
+				}
+			]
+		},
+		{
+			"id": "section_6_1",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_6.line_1"
+				}
+			]
+		},
+		{
+			"id": "section_6_2",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.section_6.line_2"
+				}
+			],
+			"options": [
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_6.option_0"
+					},
+					"target": "acknowledged",
+					"command": [
+						"kubejs stages add @s rules_acknowledged"
+					]
+				},
+				{
+					"text": {
+						"translate": "dialog.npc.mayor_nyle.dialog.section_6.option_1"
+					},
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "acknowledged",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.acknowledged.line_0"
+				}
+			],
+			"endDialog": true
+		},
+		{
+			"id": "cancelled",
+			"speaker": {
+				"translate": "dialog.npc.mayor_nyle.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.mayor_nyle.dialog.cancelled.line_0"
+				}
+			],
+			"endDialog": true
+		}
+	]
+}
