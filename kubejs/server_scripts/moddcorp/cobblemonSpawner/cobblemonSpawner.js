@@ -21,7 +21,10 @@ global.tickCobblemonSpawner = function(entity) {
     if (!playerWithinRange(block.level, block.x, block.y, block.z, SPAWNER_ACTIVE_RANGE))
         return;
 
+    let ownedBefore = spawner.Owned.length;
     cleanupOwnedPokemon(block, spawner);
+    // Only rewrite the block entity when something changed; every write syncs to clients.
+    let ownedChanged = spawner.Owned.length !== ownedBefore;
 
     // Use the level's persisted game time, not the server's uptime counter,
     // since the latter resets to 0 every restart and would desync LastSpawn.
@@ -29,12 +32,12 @@ global.tickCobblemonSpawner = function(entity) {
 
     // Still waiting on respawn timer.
     if (ticks - spawner.LastSpawn < spawner.RespawnDelay) {
-        saveSpawner(block, spawner);
+        if (ownedChanged) saveSpawner(block, spawner);
         return;
     }
 
     if (spawner.Owned.length >= spawner.MaxNearby) {
-        saveSpawner(block, spawner);
+        if (ownedChanged) saveSpawner(block, spawner);
         return;
     }
 
