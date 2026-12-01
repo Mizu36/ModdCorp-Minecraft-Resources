@@ -1,0 +1,197 @@
+@echo off
+rem ModdCorp Required Assets installer for Society: Sunlit Cobblemon.
+rem Everything below the marker line near the bottom is PowerShell (built into Windows)
+set "INSTALLER_DIR=%~dp0"
+set "INSTALLER_BAT=%~f0"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText($env:INSTALLER_BAT); $m='#PS'+'-START'; Invoke-Expression $s.Substring($s.LastIndexOf($m))"
+exit /b
+#PS-START
+$ErrorActionPreference = 'Stop'
+
+# ======================= DEVELOPER SETTINGS =======================
+
+$GitHubRepo    = 'Mizu36/ModdCorp-Minecraft-Resources'
+# Must match the file name attached to every GitHub release (no spaces; GitHub renames spaces to dots).
+$AssetName     = 'ModdCorp-Required-Assets.zip'
+# A zip with one of these names next to this installer is used instead of downloading.
+$LocalZipNames = @('ModdCorp-Required-Assets.zip', 'ModdCorp Required Assets.zip')
+
+# Only these folders (relative to the instance) are copied out of the zip; everything else in the instance is left alone.
+$FoldersToInstall = @('config', 'kubejs\startup_scripts', 'resourcepacks')
+
+# Files to delete from the instance on every install, relative to the instance folder.
+# Add scripts you have removed or merged so stale copies don't linger and crash the pack. Missing files are ignored.
+# Example: 'kubejs\startup_scripts\cobblemon\oldScript.js'
+$FilesToDelete = @(
+)
+
+# Instance folder name; "Name (1)", "Name (2)" copies are also found (lowest number first).
+$InstanceName = 'Society Sunlit Cobblemon'
+# Last-resort loose match if nothing above is found (wildcards allowed).
+$InstanceNamePattern = '*Society*Cobblemon*'
+
+# ===================== END DEVELOPER SETTINGS =====================
+
+function Test-Instance($dir) {
+    return (Test-Path -LiteralPath (Join-Path $dir 'mods') -PathType Container) -and
+           (Test-Path -LiteralPath (Join-Path $dir 'kubejs') -PathType Container)
+}
+
+# Launchers such as Prism keep the game files in a "minecraft" or ".minecraft" subfolder of the instance.
+function Get-InstanceRoot($dir) {
+    foreach ($candidate in @($dir, (Join-Path $dir 'minecraft'), (Join-Path $dir '.minecraft'))) {
+        if ((Test-Path -LiteralPath $candidate -PathType Container) -and (Test-Instance $candidate)) { return $candidate }
+    }
+    return $null
+}
+
+# Within one launcher folder: the exact name wins, then names containing it ("Name (1)", "Name (2)", ...)
+# with the lowest number first, then the loose wildcard pattern.
+function Find-InLauncherFolder($folder) {
+    $dirs = @(Get-ChildItem -LiteralPath $folder -Directory)
+    $exact = $dirs | Where-Object { $_.Name -eq $InstanceName }
+    foreach ($d in $exact) { $r = Get-InstanceRoot $d.FullName; if ($r) { return $r } }
+
+    $numbered = @($dirs | Where-Object { $_.Name.IndexOf($InstanceName, [StringComparison]::OrdinalIgnoreCase) -ge 0 } | ForEach-Object {
+        $n = [int]::MaxValue
+        if ($_.Name -match '\((\d+)\)\s*$') { $n = [int]$Matches[1] }
+        [pscustomobject]@{ Dir = $_; Number = $n }
+    } | Sort-Object Number, @{ Expression = { $_.Dir.Name } })
+    foreach ($c in $numbered) { $r = Get-InstanceRoot $c.Dir.FullName; if ($r) { return $r } }
+
+    foreach ($d in ($dirs | Where-Object { $_.Name -like $InstanceNamePattern })) {
+        $r = Get-InstanceRoot $d.FullName; if ($r) { return $r }
+    }
+    return $null
+}
+
+function Find-Instances {
+    # 1. The folder this installer is in
+    $here = Get-InstanceRoot $env:INSTALLER_DIR
+    if ($here) { return @($here) }
+
+    # 2. Launcher instance folders (default CurseForge location first)
+    $launcherFolders = @(
+        (Join-Path $env:USERPROFILE 'curseforge\minecraft\Instances'),
+        (Join-Path $env:USERPROFILE 'Documents\Curse\Minecraft\Instances'),
+        (Join-Path $env:APPDATA 'PrismLauncher\instances'),
+        (Join-Path $env:APPDATA 'ModrinthApp\profiles'),
+        (Join-Path $env:APPDATA 'com.modrinth.theseus\profiles'),
+        (Join-Path $env:APPDATA 'ATLauncher\instances'),
+        (Join-Path $env:APPDATA 'gdlauncher_carbon\data\instances'),
+        (Join-Path $env:APPDATA 'GDLauncher\instances')
+    )
+    $results = @()
+    foreach ($folder in $launcherFolders) {
+        if (-not (Test-Path -LiteralPath $folder -PathType Container)) { continue }
+        $root = Find-InLauncherFolder $folder
+        if ($root -and ($results -notcontains $root)) { $results += $root }
+        # The default CurseForge folder is authoritative; don't go looking elsewhere if it has the pack.
+        if ($root -and $folder -eq $launcherFolders[0]) { return @($root) }
+    }
+    return $results
+}
+
+function Exit-WithMessage($message, $code) {
+    Write-Host ''
+    Write-Host $message
+    if (-not $env:INSTALLER_NOPAUSE) { Read-Host 'Press Enter to close' | Out-Null }
+    exit $code
+}
+
+try {
+    Write-Host '=== ModdCorp Required Assets Installer ==='
+    Write-Host ''
+
+    $instances = @(Find-Instances)
+    $instance = $null
+    if ($instances.Count -eq 1) {
+        $instance = $instances[0]
+    } elseif ($instances.Count -gt 1) {
+        Write-Host 'Multiple matching instances were found:'
+        for ($i = 0; $i -lt $instances.Count; $i++) { Write-Host ("  [{0}] {1}" -f ($i + 1), $instances[$i]) }
+        $choice = Read-Host 'Enter the number of the instance to update'
+        $index = 0
+        if ([int]::TryParse($choice, [ref]$index) -and $index -ge 1 -and $index -le $instances.Count) {
+            $instance = $instances[$index - 1]
+        } else {
+            Exit-WithMessage 'No valid instance selected. Nothing was changed.' 1
+        }
+    } else {
+        Write-Host 'Could not find the modpack instance automatically.'
+        Write-Host 'Paste the full path of the instance folder below and press Enter,'
+        Write-Host 'or press Enter with nothing typed, then put this file inside the instance folder and run it again.'
+        $typed = (Read-Host 'Instance folder path').Trim().Trim('"')
+        if (-not $typed) { Exit-WithMessage 'Nothing was changed.' 1 }
+        $instance = Get-InstanceRoot $typed
+        if (-not $instance) {
+            Exit-WithMessage 'That folder does not look like a modpack instance (it needs "mods" and "kubejs" folders). Nothing was changed.' 1
+        }
+    }
+    $instance = [IO.Path]::GetFullPath($instance).TrimEnd('\')
+    Write-Host "Instance: $instance"
+
+    # Get the assets zip: bundled next to this file, otherwise the latest GitHub release
+    $work = Join-Path ([IO.Path]::GetTempPath()) ('moddcorp_install_' + [Guid]::NewGuid().ToString('N'))
+    New-Item -ItemType Directory -Path $work | Out-Null
+    $zip = $null
+    foreach ($name in $LocalZipNames) {
+        $candidate = Join-Path $env:INSTALLER_DIR $name
+        if (Test-Path -LiteralPath $candidate -PathType Leaf) { $zip = $candidate; break }
+    }
+    if ($zip) {
+        Write-Host "Using bundled assets: $zip"
+    } else {
+        $url = "https://github.com/$GitHubRepo/releases/latest/download/$AssetName"
+        Write-Host "Downloading the latest assets from $url"
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        $zip = Join-Path $work $AssetName
+        Invoke-WebRequest -Uri $url -OutFile $zip -UseBasicParsing
+    }
+
+    $extract = Join-Path $work 'extracted'
+    Expand-Archive -LiteralPath $zip -DestinationPath $extract -Force
+
+    # Tolerate the zip having a single wrapper folder around the contents
+    $source = $extract
+    $hasContent = @($FoldersToInstall | Where-Object { Test-Path -LiteralPath (Join-Path $source $_) }).Count -gt 0
+    if (-not $hasContent) {
+        $inner = @(Get-ChildItem -LiteralPath $extract -Directory)
+        if ($inner.Count -eq 1) { $source = $inner[0].FullName }
+    }
+
+    # Remove files the developer marked as obsolete (done before copying so the zip always wins)
+    foreach ($rel in $FilesToDelete) {
+        if (-not $rel) { continue }
+        $target = [IO.Path]::GetFullPath((Join-Path $instance $rel))
+        if (-not $target.StartsWith($instance + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            Write-Host "Skipped unsafe delete path: $rel"
+            continue
+        }
+        if (Test-Path -LiteralPath $target -PathType Leaf) {
+            Remove-Item -LiteralPath $target -Force
+            Write-Host "Deleted obsolete file: $rel"
+        }
+    }
+
+    $copied = 0
+    foreach ($rel in $FoldersToInstall) {
+        $from = Join-Path $source $rel
+        if (-not (Test-Path -LiteralPath $from -PathType Container)) {
+            Write-Host "Not in the zip, skipped: $rel"
+            continue
+        }
+        $to = Join-Path $instance $rel
+        New-Item -ItemType Directory -Path $to -Force | Out-Null
+        Copy-Item -Path (Join-Path $from '*') -Destination $to -Recurse -Force
+        Write-Host "Installed: $rel"
+        $copied++
+    }
+    if ($copied -eq 0) { throw 'The zip did not contain any of the expected folders.' }
+
+    Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
+    Exit-WithMessage 'Done! Restart the game (and server, if you run one) for the changes to take effect.' 0
+} catch {
+    Exit-WithMessage ("Install failed: " + $_.Exception.Message) 1
+}
