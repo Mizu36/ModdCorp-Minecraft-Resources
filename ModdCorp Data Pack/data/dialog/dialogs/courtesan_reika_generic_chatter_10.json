@@ -1,0 +1,20 @@
+{
+	"id": "courtesan_reika_generic_chatter_10",
+	"title": "courtesan_reika_generic_chatter_10",
+	"description": "dialog.npc.courtesan.dialog.chatter_10.line_0",
+	"entries": [
+		{
+			"id": "start",
+			"speaker": {
+				"translate": "dialog.npc.courtesan_reika.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.courtesan.dialog.chatter_10.line_0"
+				}
+			],
+			"endDialog": true
+		}
+	]
+}

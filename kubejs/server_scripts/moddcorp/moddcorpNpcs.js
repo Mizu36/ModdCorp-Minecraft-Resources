@@ -592,6 +592,16 @@ global.handleNpcMayor = (e, level, server, player) => {
   server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} mayor_nyle_choice_dialog_greeting`);
 };
 
+global.handleNpcCourtesan = (server, player, npcId) => {
+  const unique = Math.random() < 0.25;
+  const index = Math.floor(Math.random() * (unique ? 5 : 20));
+  const dialogId = `${npcId}_${unique ? "unique" : "generic"}_chatter_${index}`;
+  if (Number(server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} ${dialogId}`)) < 1) {
+    console.error(`[COURTESAN] Could not show dialog ${dialogId} for ${player.username}.`);
+    player.tell("§cCould not open this NPC's dialog. Check the server log.");
+  }
+};
+
 global.travelToLocation = (server, player, npc, location) => {
   server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} ${npc}_unique_traveling`);
   server.runCommandSilent(`tp ${player.getUuid()} ${locationCoords[location].x} ${locationCoords[location].y} ${locationCoords[location].z}`);

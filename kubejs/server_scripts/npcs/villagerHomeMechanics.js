@@ -43,14 +43,19 @@ const npcMap = new Map([
   ["master_ember", "humanoid_slim/master_ember"],
   ["master_hanaori", "humanoid_slim/master_hanaori"],
   ["master_verity", "humanoid_slim/master_verity"],
-  ["mayor_nyle", "humanoid_slim/mayor_nyle"]
+  ["mayor_nyle", "humanoid_slim/mayor_nyle"],
+  ["courtesan_housenka", "humanoid_slim/courtesan_housenka"],
+  ["courtesan_kaguya", "humanoid_slim/courtesan_kaguya"],
+  ["courtesan_reika", "humanoid_slim/courtesan_reika"],
+  ["courtesan_ume", "humanoid_slim/courtesan_ume"]
 ]);
 global.villagerHomeTypes = Array.from(npcMap.keys());
 const specialHomeTypes = ["nurse", "clerk", "shipmaster", "aviator", "subway", "league", "record", "gym_bug_trainer", "gym_leader_bug_shino",
   "gym_leader_electric_voltaire", "gym_leader_fire_tim", "gym_leader_ground_ashley", "gym_leader_ice_glacia",
   "gym_leader_normal_maddie", "gym_leader_poison_kinoko", "gym_leader_water_kamiya", "elite_four_dragon_ragnar",
   "elite_four_steel_silas", "elite_four_ghost_acerola", "elite_four_grass_chigusa", "champion_mizu", "ceo", "ceo_battle", "special_stefan",
-  "master_farm", "master_lucian", "master_morimoto", "master_oaken", "master_willice", "master_darya", "master_ember", "master_hanaori", "master_verity", "mayor_nyle"];
+  "master_farm", "master_lucian", "master_morimoto", "master_oaken", "master_willice", "master_darya", "master_ember", "master_hanaori", "master_verity", "mayor_nyle",
+  "courtesan_housenka", "courtesan_kaguya", "courtesan_reika", "courtesan_ume"];
 const BoundNpcUUID = Java.loadClass("java.util.UUID");
 const getBoundNpc = (level, block, boundNpc) => {
   try {

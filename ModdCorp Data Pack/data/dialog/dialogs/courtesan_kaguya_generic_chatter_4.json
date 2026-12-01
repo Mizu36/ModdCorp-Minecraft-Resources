@@ -1,0 +1,20 @@
+{
+	"id": "courtesan_kaguya_generic_chatter_4",
+	"title": "courtesan_kaguya_generic_chatter_4",
+	"description": "dialog.npc.courtesan.dialog.chatter_4.line_0",
+	"entries": [
+		{
+			"id": "start",
+			"speaker": {
+				"translate": "dialog.npc.courtesan_kaguya.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.courtesan.dialog.chatter_4.line_0"
+				}
+			],
+			"endDialog": true
+		}
+	]
+}

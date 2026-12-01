@@ -1,0 +1,20 @@
+{
+	"id": "courtesan_housenka_generic_chatter_1",
+	"title": "courtesan_housenka_generic_chatter_1",
+	"description": "dialog.npc.courtesan.dialog.chatter_1.line_0",
+	"entries": [
+		{
+			"id": "start",
+			"speaker": {
+				"translate": "dialog.npc.courtesan_housenka.name",
+				"color": "white"
+			},
+			"text": [
+				{
+					"translate": "dialog.npc.courtesan.dialog.chatter_1.line_0"
+				}
+			],
+			"endDialog": true
+		}
+	]
+}

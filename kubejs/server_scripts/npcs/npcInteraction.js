@@ -244,6 +244,11 @@ ItemEvents.entityInteracted((e) => {
             return;
         }
         let npcId = getNpcKey(target.nbt.CustomName.toString())
+        if (["courtesan_housenka", "courtesan_kaguya", "courtesan_reika", "courtesan_ume"].includes(npcId)) {
+            global.handleNpcCourtesan(server, player, npcId);
+            e.cancel();
+            return;
+        }
         handleNpc(e, npcId, level, server, target, player, item)
     }
 });
