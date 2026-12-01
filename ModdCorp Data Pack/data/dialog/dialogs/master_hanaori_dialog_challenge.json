@@ -6,7 +6,7 @@
 		{
 			"id": "start",
 			"speaker": { "translate": "dialog.npc.master_hanaori.name", "color": "white" },
-			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"portraits": [{ "path": "master.png", "position": "INLINE", "brightness": 1 }],
 			"text": [{ "translate": "dialog.npc.master_hanaori.dialog.challenge.line_0" }],
 			"options": [
 				{ "text": { "translate": "dialog.npc.master_hanaori.dialog.challenge.option_0" }, "target": "battle_start", "command": ["moddcorpbattle master_hanaori"] },
@@ -17,14 +17,14 @@
 			"id": "battle_start",
 			"endDialog": true,
 			"speaker": { "translate": "dialog.npc.master_hanaori.name", "color": "white" },
-			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"portraits": [{ "path": "master.png", "position": "INLINE", "brightness": 1 }],
 			"text": [{ "translate": "dialog.npc.master_hanaori.dialog.battle_start.line_0" }]
 		},
 		{
 			"id": "end",
 			"endDialog": true,
 			"speaker": { "translate": "dialog.npc.master_hanaori.name", "color": "white" },
-			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"portraits": [{ "path": "master.png", "position": "INLINE", "brightness": 1 }],
 			"text": [{ "translate": "dialog.npc.master_hanaori.dialog.battle_cancel.line_0" }]
 		}
 	]

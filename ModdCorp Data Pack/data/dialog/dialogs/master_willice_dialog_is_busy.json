@@ -5,7 +5,7 @@
 	"entries": [{
 		"id": "start",
 		"speaker": { "translate": "dialog.npc.master_willice.name", "color": "white" },
-		"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+		"portraits": [{ "path": "master.png", "position": "INLINE", "brightness": 1 }],
 		"text": [{ "translate": "dialog.npc.master_willice.dialog.is_busy.line_0" }]
 	}]
 }
