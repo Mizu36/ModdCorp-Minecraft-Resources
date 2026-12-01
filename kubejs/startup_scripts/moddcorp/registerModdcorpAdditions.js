@@ -200,7 +200,7 @@ const MUSIC_DISCS = [
     ["champion_battle", "Champion Battle", 546, "music_disc_champion"],
     ["champion_rematch", "Champion Rematch", 519, "music_disc_champion_rematch"],
     ["boss_battle", "Boss Battle", 211, "music_disc_boss"],
-    ["boss_pokemon_battle", "Boss Pokemon Battle", 194, "music_disc_legendary"],
+    ["boss_pokemon_battle", "Boss Pokemon Battle", 191, "music_disc_legendary"],
     ["trainer_battle", "Trainer Battle", 163, "music_disc_trainer"],
     ["trainer_battle_alt", "Trainer Battle (Alt)", 178, "music_disc_trainer_2"],
     ["trainer_battle_remix", "Trainer Battle (Remix)", 264, "music_disc_trainer_3"],
