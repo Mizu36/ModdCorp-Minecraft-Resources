@@ -95,7 +95,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_antares_chatter_47",
     "moddcorp_resident_generic_townsfolk_antares_chatter_48",
     "moddcorp_resident_generic_townsfolk_antares_chatter_49",
-    "moddcorp_resident_generic_townsfolk_antares_chatter_50"
+    "moddcorp_resident_generic_townsfolk_antares_chatter_50",
+    "moddcorp_resident_generic_townsfolk_antares_chatter_51",
+    "moddcorp_resident_generic_townsfolk_antares_chatter_52"
   ],
   "generic_tourist_antares": [
     "moddcorp_resident_generic_tourist_antares_chatter_0",
@@ -148,7 +150,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_antares_chatter_47",
     "moddcorp_resident_generic_tourist_antares_chatter_48",
     "moddcorp_resident_generic_tourist_antares_chatter_49",
-    "moddcorp_resident_generic_tourist_antares_chatter_50"
+    "moddcorp_resident_generic_tourist_antares_chatter_50",
+    "moddcorp_resident_generic_tourist_antares_chatter_51",
+    "moddcorp_resident_generic_tourist_antares_chatter_52"
   ],
   "townsfolk_antares_child": [
     "moddcorp_resident_townsfolk_antares_child_chatter_0",
@@ -399,7 +403,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_archi_chatter_47",
     "moddcorp_resident_generic_townsfolk_archi_chatter_48",
     "moddcorp_resident_generic_townsfolk_archi_chatter_49",
-    "moddcorp_resident_generic_townsfolk_archi_chatter_50"
+    "moddcorp_resident_generic_townsfolk_archi_chatter_50",
+    "moddcorp_resident_generic_townsfolk_archi_chatter_51",
+    "moddcorp_resident_generic_townsfolk_archi_chatter_52"
   ],
   "generic_tourist_archi": [
     "moddcorp_resident_generic_tourist_archi_chatter_0",
@@ -452,7 +458,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_archi_chatter_47",
     "moddcorp_resident_generic_tourist_archi_chatter_48",
     "moddcorp_resident_generic_tourist_archi_chatter_49",
-    "moddcorp_resident_generic_tourist_archi_chatter_50"
+    "moddcorp_resident_generic_tourist_archi_chatter_50",
+    "moddcorp_resident_generic_tourist_archi_chatter_51",
+    "moddcorp_resident_generic_tourist_archi_chatter_52"
   ],
   "townsfolk_archi_child": [
     "moddcorp_resident_townsfolk_archi_child_chatter_0",
@@ -686,7 +694,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_farmville_chatter_47",
     "moddcorp_resident_generic_townsfolk_farmville_chatter_48",
     "moddcorp_resident_generic_townsfolk_farmville_chatter_49",
-    "moddcorp_resident_generic_townsfolk_farmville_chatter_50"
+    "moddcorp_resident_generic_townsfolk_farmville_chatter_50",
+    "moddcorp_resident_generic_townsfolk_farmville_chatter_51",
+    "moddcorp_resident_generic_townsfolk_farmville_chatter_52"
   ],
   "generic_tourist_farmville": [
     "moddcorp_resident_generic_tourist_farmville_chatter_0",
@@ -739,7 +749,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_farmville_chatter_47",
     "moddcorp_resident_generic_tourist_farmville_chatter_48",
     "moddcorp_resident_generic_tourist_farmville_chatter_49",
-    "moddcorp_resident_generic_tourist_farmville_chatter_50"
+    "moddcorp_resident_generic_tourist_farmville_chatter_50",
+    "moddcorp_resident_generic_tourist_farmville_chatter_51",
+    "moddcorp_resident_generic_tourist_farmville_chatter_52"
   ],
   "townsfolk_farmville_child": [
     "moddcorp_resident_townsfolk_farmville_child_chatter_0",
@@ -973,7 +985,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_47",
     "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_48",
     "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_49",
-    "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_50"
+    "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_50",
+    "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_51",
+    "moddcorp_resident_generic_townsfolk_jewel_of_desert_chatter_52"
   ],
   "generic_tourist_jewel_of_desert": [
     "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_0",
@@ -1026,7 +1040,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_47",
     "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_48",
     "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_49",
-    "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_50"
+    "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_50",
+    "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_51",
+    "moddcorp_resident_generic_tourist_jewel_of_desert_chatter_52"
   ],
   "townsfolk_jewel_of_desert_child": [
     "moddcorp_resident_townsfolk_jewel_of_desert_child_chatter_0",
@@ -1277,7 +1293,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_kuromori_chatter_47",
     "moddcorp_resident_generic_townsfolk_kuromori_chatter_48",
     "moddcorp_resident_generic_townsfolk_kuromori_chatter_49",
-    "moddcorp_resident_generic_townsfolk_kuromori_chatter_50"
+    "moddcorp_resident_generic_townsfolk_kuromori_chatter_50",
+    "moddcorp_resident_generic_townsfolk_kuromori_chatter_51",
+    "moddcorp_resident_generic_townsfolk_kuromori_chatter_52"
   ],
   "generic_tourist_kuromori": [
     "moddcorp_resident_generic_tourist_kuromori_chatter_0",
@@ -1330,7 +1348,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_kuromori_chatter_47",
     "moddcorp_resident_generic_tourist_kuromori_chatter_48",
     "moddcorp_resident_generic_tourist_kuromori_chatter_49",
-    "moddcorp_resident_generic_tourist_kuromori_chatter_50"
+    "moddcorp_resident_generic_tourist_kuromori_chatter_50",
+    "moddcorp_resident_generic_tourist_kuromori_chatter_51",
+    "moddcorp_resident_generic_tourist_kuromori_chatter_52"
   ],
   "townsfolk_kuromori_child": [
     "moddcorp_resident_townsfolk_kuromori_child_chatter_0",
@@ -1581,7 +1601,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_polaris_chatter_47",
     "moddcorp_resident_generic_townsfolk_polaris_chatter_48",
     "moddcorp_resident_generic_townsfolk_polaris_chatter_49",
-    "moddcorp_resident_generic_townsfolk_polaris_chatter_50"
+    "moddcorp_resident_generic_townsfolk_polaris_chatter_50",
+    "moddcorp_resident_generic_townsfolk_polaris_chatter_51",
+    "moddcorp_resident_generic_townsfolk_polaris_chatter_52"
   ],
   "generic_tourist_polaris": [
     "moddcorp_resident_generic_tourist_polaris_chatter_0",
@@ -1634,7 +1656,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_polaris_chatter_47",
     "moddcorp_resident_generic_tourist_polaris_chatter_48",
     "moddcorp_resident_generic_tourist_polaris_chatter_49",
-    "moddcorp_resident_generic_tourist_polaris_chatter_50"
+    "moddcorp_resident_generic_tourist_polaris_chatter_50",
+    "moddcorp_resident_generic_tourist_polaris_chatter_51",
+    "moddcorp_resident_generic_tourist_polaris_chatter_52"
   ],
   "townsfolk_polaris_child": [
     "moddcorp_resident_townsfolk_polaris_child_chatter_0",
@@ -1885,7 +1909,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_shiromori_chatter_47",
     "moddcorp_resident_generic_townsfolk_shiromori_chatter_48",
     "moddcorp_resident_generic_townsfolk_shiromori_chatter_49",
-    "moddcorp_resident_generic_townsfolk_shiromori_chatter_50"
+    "moddcorp_resident_generic_townsfolk_shiromori_chatter_50",
+    "moddcorp_resident_generic_townsfolk_shiromori_chatter_51",
+    "moddcorp_resident_generic_townsfolk_shiromori_chatter_52"
   ],
   "generic_tourist_shiromori": [
     "moddcorp_resident_generic_tourist_shiromori_chatter_0",
@@ -1938,7 +1964,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_shiromori_chatter_47",
     "moddcorp_resident_generic_tourist_shiromori_chatter_48",
     "moddcorp_resident_generic_tourist_shiromori_chatter_49",
-    "moddcorp_resident_generic_tourist_shiromori_chatter_50"
+    "moddcorp_resident_generic_tourist_shiromori_chatter_50",
+    "moddcorp_resident_generic_tourist_shiromori_chatter_51",
+    "moddcorp_resident_generic_tourist_shiromori_chatter_52"
   ],
   "townsfolk_shiromori_child": [
     "moddcorp_resident_townsfolk_shiromori_child_chatter_0",
@@ -2189,7 +2217,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_silk_basin_chatter_47",
     "moddcorp_resident_generic_townsfolk_silk_basin_chatter_48",
     "moddcorp_resident_generic_townsfolk_silk_basin_chatter_49",
-    "moddcorp_resident_generic_townsfolk_silk_basin_chatter_50"
+    "moddcorp_resident_generic_townsfolk_silk_basin_chatter_50",
+    "moddcorp_resident_generic_townsfolk_silk_basin_chatter_51",
+    "moddcorp_resident_generic_townsfolk_silk_basin_chatter_52"
   ],
   "generic_tourist_silk_basin": [
     "moddcorp_resident_generic_tourist_silk_basin_chatter_0",
@@ -2242,7 +2272,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_silk_basin_chatter_47",
     "moddcorp_resident_generic_tourist_silk_basin_chatter_48",
     "moddcorp_resident_generic_tourist_silk_basin_chatter_49",
-    "moddcorp_resident_generic_tourist_silk_basin_chatter_50"
+    "moddcorp_resident_generic_tourist_silk_basin_chatter_50",
+    "moddcorp_resident_generic_tourist_silk_basin_chatter_51",
+    "moddcorp_resident_generic_tourist_silk_basin_chatter_52"
   ],
   "townsfolk_silk_basin_child": [
     "moddcorp_resident_townsfolk_silk_basin_child_chatter_0",
@@ -2493,7 +2525,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_stillwater_chatter_47",
     "moddcorp_resident_generic_townsfolk_stillwater_chatter_48",
     "moddcorp_resident_generic_townsfolk_stillwater_chatter_49",
-    "moddcorp_resident_generic_townsfolk_stillwater_chatter_50"
+    "moddcorp_resident_generic_townsfolk_stillwater_chatter_50",
+    "moddcorp_resident_generic_townsfolk_stillwater_chatter_51",
+    "moddcorp_resident_generic_townsfolk_stillwater_chatter_52"
   ],
   "generic_tourist_stillwater": [
     "moddcorp_resident_generic_tourist_stillwater_chatter_0",
@@ -2546,7 +2580,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_stillwater_chatter_47",
     "moddcorp_resident_generic_tourist_stillwater_chatter_48",
     "moddcorp_resident_generic_tourist_stillwater_chatter_49",
-    "moddcorp_resident_generic_tourist_stillwater_chatter_50"
+    "moddcorp_resident_generic_tourist_stillwater_chatter_50",
+    "moddcorp_resident_generic_tourist_stillwater_chatter_51",
+    "moddcorp_resident_generic_tourist_stillwater_chatter_52"
   ],
   "townsfolk_stillwater_child": [
     "moddcorp_resident_townsfolk_stillwater_child_chatter_0",
@@ -2797,7 +2833,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_townsfolk_stratos_chatter_47",
     "moddcorp_resident_generic_townsfolk_stratos_chatter_48",
     "moddcorp_resident_generic_townsfolk_stratos_chatter_49",
-    "moddcorp_resident_generic_townsfolk_stratos_chatter_50"
+    "moddcorp_resident_generic_townsfolk_stratos_chatter_50",
+    "moddcorp_resident_generic_townsfolk_stratos_chatter_51",
+    "moddcorp_resident_generic_townsfolk_stratos_chatter_52"
   ],
   "generic_tourist_stratos": [
     "moddcorp_resident_generic_tourist_stratos_chatter_0",
@@ -2850,7 +2888,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_tourist_stratos_chatter_47",
     "moddcorp_resident_generic_tourist_stratos_chatter_48",
     "moddcorp_resident_generic_tourist_stratos_chatter_49",
-    "moddcorp_resident_generic_tourist_stratos_chatter_50"
+    "moddcorp_resident_generic_tourist_stratos_chatter_50",
+    "moddcorp_resident_generic_tourist_stratos_chatter_51",
+    "moddcorp_resident_generic_tourist_stratos_chatter_52"
   ],
   "townsfolk_stratos_child": [
     "moddcorp_resident_townsfolk_stratos_child_chatter_0",
@@ -3079,7 +3119,9 @@ global.townsfolkDialogs = {
     "moddcorp_resident_generic_cityfolk_chatter_47",
     "moddcorp_resident_generic_cityfolk_chatter_48",
     "moddcorp_resident_generic_cityfolk_chatter_49",
-    "moddcorp_resident_generic_cityfolk_chatter_50"
+    "moddcorp_resident_generic_cityfolk_chatter_50",
+    "moddcorp_resident_generic_cityfolk_chatter_51",
+    "moddcorp_resident_generic_cityfolk_chatter_52"
   ],
   "cityfolk_child": [
     "moddcorp_resident_cityfolk_child_chatter_0",
