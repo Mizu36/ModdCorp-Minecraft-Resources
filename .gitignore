@@ -7,3 +7,6 @@ ModdCorp Asset Pack/
 ModdCorp Trainer Pack/
 ModdCorp Data Pack/data/rctmod/trainers/template.json
 credits
+.gradle-user-home/
+mods/
+easy-npc-door-fix/
