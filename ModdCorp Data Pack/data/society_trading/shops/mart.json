@@ -266,8 +266,8 @@
         "count": 9
       },
       "numismatics_cost": 36864,
-      "stage_required": "gym_poison_complete",
-      "unlock_description": "jei.society_trading.gym_poison_complete",
+      "stage_required": "trainer_lvl_6",
+      "unlock_description": "jei.society_trading.trainer_lvl_6",
       "trade_id": "mart_ultra_poke_bobber"
     },
     {
@@ -280,8 +280,8 @@
         "count": 4
       },
       "numismatics_cost": 1048576,
-      "stage_required": "gym_normal_complete",
-      "unlock_description": "jei.society_trading.gym_normal_complete",
+      "stage_required": "trainer_lvl_8",
+      "unlock_description": "jei.society_trading.trainer_lvl_8",
       "trade_id": "mart_master_poke_bobber"
     },
     {
