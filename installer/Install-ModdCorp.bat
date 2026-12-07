@@ -23,6 +23,15 @@ $FoldersToInstall = @('config', 'kubejs\startup_scripts', 'resourcepacks')
 # Add scripts you have removed or merged so stale copies don't linger and crash the pack. Missing files are ignored.
 # Example: 'kubejs\startup_scripts\cobblemon\oldScript.js'
 $FilesToDelete = @(
+    'kubejs\server_scripts\moddcorp\regionProtectionCommands.js',
+    'kubejs\server_scripts\moddcorp\battleMusicLoop.js',
+    'kubejs\server_scripts\moddcorp\gymGauntlet.js',
+    'kubejs\server_scripts\moddcorp\npcBattleWatchdog.js',
+    'kubejs\server_scripts\moddcorp\playerLevelCapRecovery.js',
+    'kubejs\server_scripts\moddcorp\rulesCommand.js',
+    'kubejs\server_scripts\moddcorp\townsfolk.js',
+    'kubejs\server_scripts\moddcorp\townsfolkDialogData.js',
+    'kubejs\server_scripts\moddcorp\moddcorpNpcs.js'
 )
 
 # Folders to delete recursively on every install, relative to the instance folder.

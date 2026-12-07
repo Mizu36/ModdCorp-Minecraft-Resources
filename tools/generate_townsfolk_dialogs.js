@@ -5,7 +5,7 @@ const path = require("path");
 const root = path.resolve(__dirname, "..");
 const languagePath = path.join(root, "ModdCorp Asset Pack", "assets", "dialog", "lang", "en_us.json");
 const outputDir = path.join(root, "ModdCorp Data Pack", "data", "dialog", "dialogs");
-const indexPath = path.join(root, "kubejs", "server_scripts", "moddcorp", "townsfolkDialogData.js");
+const indexPath = path.join(root, "kubejs", "server_scripts", "moddcorp", "serverTools", "townsfolkDialogData.js");
 const language = JSON.parse(fs.readFileSync(languagePath, "utf8").replace(/^\uFEFF/, ""));
 const chatter = {};
 
