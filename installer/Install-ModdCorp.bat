@@ -25,6 +25,13 @@ $FoldersToInstall = @('config', 'kubejs\startup_scripts', 'resourcepacks')
 $FilesToDelete = @(
 )
 
+# Folders to delete recursively on every install, relative to the instance folder.
+# All contents are deleted. Missing folders are ignored.
+# Example: 'kubejs\startup_scripts\cobblemon\obsolete'
+$FoldersToDelete = @(
+    'kubejs\server_scripts\moddcorp\league_podium'
+)
+
 # Instance folder name; "Name (1)", "Name (2)" copies are also found (lowest number first).
 $InstanceName = 'Society Sunlit Cobblemon'
 # Last-resort loose match if nothing above is found (wildcards allowed).
@@ -73,6 +80,7 @@ function Find-Instances {
     # 2. Launcher instance folders (default CurseForge location first)
     $launcherFolders = @(
         (Join-Path $env:USERPROFILE 'curseforge\minecraft\Instances'),
+        (Join-Path $env:SystemDrive 'CurseForge\Instances'),
         (Join-Path $env:USERPROFILE 'Documents\Curse\Minecraft\Instances'),
         (Join-Path $env:APPDATA 'PrismLauncher\instances'),
         (Join-Path $env:APPDATA 'ModrinthApp\profiles'),
@@ -86,8 +94,6 @@ function Find-Instances {
         if (-not (Test-Path -LiteralPath $folder -PathType Container)) { continue }
         $root = Find-InLauncherFolder $folder
         if ($root -and ($results -notcontains $root)) { $results += $root }
-        # The default CurseForge folder is authoritative; don't go looking elsewhere if it has the pack.
-        if ($root -and $folder -eq $launcherFolders[0]) { return @($root) }
     }
     return $results
 }
@@ -161,7 +167,7 @@ try {
         if ($inner.Count -eq 1) { $source = $inner[0].FullName }
     }
 
-    # Remove files the developer marked as obsolete (done before copying so the zip always wins)
+    # Remove obsolete files and folders before copying, so the zip always wins.
     foreach ($rel in $FilesToDelete) {
         if (-not $rel) { continue }
         $target = [IO.Path]::GetFullPath((Join-Path $instance $rel))
@@ -173,6 +179,37 @@ try {
             Remove-Item -LiteralPath $target -Force
             Write-Host "Deleted obsolete file: $rel"
         }
+    }
+
+    foreach ($rel in $FoldersToDelete) {
+        if (-not $rel) { continue }
+        if ([IO.Path]::IsPathRooted($rel)) {
+            Write-Host "Skipped unsafe delete path: $rel"
+            continue
+        }
+        $target = [IO.Path]::GetFullPath((Join-Path $instance $rel)).TrimEnd('\')
+        if (-not $target.StartsWith($instance + '\', [StringComparison]::OrdinalIgnoreCase)) {
+            Write-Host "Skipped unsafe delete path: $rel"
+            continue
+        }
+        if (-not (Test-Path -LiteralPath $target -PathType Container)) { continue }
+
+        # Do not follow a junction or symbolic link outside the instance.
+        $current = $target
+        $unsafe = $false
+        while ($current.Length -gt $instance.Length) {
+            if ((Get-Item -LiteralPath $current -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                $unsafe = $true
+                break
+            }
+            $current = [IO.Path]::GetDirectoryName($current)
+        }
+        if ($unsafe) {
+            Write-Host "Skipped linked delete path: $rel"
+            continue
+        }
+        Remove-Item -LiteralPath $target -Recurse -Force
+        Write-Host "Deleted obsolete folder: $rel"
     }
 
     $copied = 0
