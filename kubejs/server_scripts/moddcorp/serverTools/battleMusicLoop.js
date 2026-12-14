@@ -1,7 +1,5 @@
 console.info("[MODDCORP] battleMusicLoop.js loaded");
 
-// Track lengths in seconds. Update this when a battle music file changes or a new one is added;
-// tracks missing from this list are played once and not looped.
 const BATTLE_MUSIC_SECONDS = {
   "moddcorp:wild_battle_full": 1015.4,
   "moddcorp:wild_battle_alt_full": 942.5,
