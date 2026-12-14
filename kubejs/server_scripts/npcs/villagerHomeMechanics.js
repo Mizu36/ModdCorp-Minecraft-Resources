@@ -17,7 +17,6 @@ const npcMap = new Map([
   ["subway", "humanoid/subway"],
   ["league", "humanoid/league"],
   ["record", "humanoid_slim/record"],
-  ["gym_bug_trainer", "humanoid/gym_bug_trainer"],
   ["gym_leader_bug_shino", "humanoid/gym_leader_bug_shino"],
   ["gym_leader_electric_voltaire", "humanoid/gym_leader_electric_voltaire"],
   ["gym_leader_fire_tim", "humanoid/gym_leader_fire_tim"],
@@ -50,7 +49,7 @@ const npcMap = new Map([
   ["courtesan_ume", "humanoid_slim/courtesan_ume"]
 ]);
 global.villagerHomeTypes = Array.from(npcMap.keys());
-const specialHomeTypes = ["nurse", "clerk", "shipmaster", "aviator", "subway", "league", "record", "gym_bug_trainer", "gym_leader_bug_shino",
+const specialHomeTypes = ["nurse", "clerk", "shipmaster", "aviator", "subway", "league", "record", "gym_leader_bug_shino",
   "gym_leader_electric_voltaire", "gym_leader_fire_tim", "gym_leader_ground_ashley", "gym_leader_ice_glacia",
   "gym_leader_normal_maddie", "gym_leader_poison_kinoko", "gym_leader_water_kamiya", "elite_four_dragon_ragnar",
   "elite_four_steel_silas", "elite_four_ghost_acerola", "elite_four_grass_chigusa", "champion_mizu", "ceo", "ceo_battle", "special_stefan",
