@@ -283,7 +283,7 @@ const isEncounterBusy = (player, encounterId) => {
   for (var i = 0; i < uuids.length; i++) {
     var uuid = uuids[i];
     var pending = global.pendingNpcBattles[uuid];
-    if (pending.gymGauntlet) continue;
+    if (pending.gymGauntlet || pending.randomBattle) continue;
     if (pending.encounterId !== encounterId &&
         !(encounterId.startsWith("super_boss_ceo") && pending.encounterId.startsWith("super_boss_ceo"))) continue;
     if (!pending.started) {

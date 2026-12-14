@@ -25,6 +25,7 @@ global.cleanupFledNpcBattle = (p) => {
   let pending = global.pendingNpcBattles[String(p.uuid)];
   if (pending && pending.started) {
     delete global.pendingNpcBattles[String(p.uuid)];
+    if (pending.randomBattle) return;
     if (pending.gymGauntlet) {
       global.finishGymGauntletBattle(p.getServer(), p, false);
       return;
@@ -117,6 +118,12 @@ global.handleCobblemonDefeat = (e) => {
   console.info(`[NPC BATTLE] victory: pending=${pending ? pending.encounterId : "none"} playerWon=${playerWon}`);
   if (pending && pending.started) {
     delete global.pendingNpcBattles[String(pendingPlayer.uuid)];
+    if (pending.randomBattle) {
+      // Random Battles give no rewards and no loss fee
+      Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " music");
+      Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " record");
+      return;
+    }
     if (pending.gymGauntlet) {
       Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " music");
       Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " record");

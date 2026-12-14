@@ -1,0 +1,73 @@
+{
+	"id": "random_battles_choice_dialog",
+	"title": "Random Battles",
+	"description": "Random Battles",
+	"allowClose": false,
+	"entries": [
+		{
+			"id": "start",
+			"speaker": { "text": "Random Battles", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "text": "Welcome! Here you can fight a team of randomly generated Pokémon. Would you like to battle?" }],
+			"options": [
+				{
+					"text": { "text": "Battle" },
+					"target": "difficulty",
+					"command": []
+				},
+				{
+					"text": { "text": "Cancel" },
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "difficulty",
+			"speaker": { "text": "Random Battles", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "text": "Choose your difficulty. Every Pokémon is level 50." }],
+			"options": [
+				{
+					"text": { "text": "Easy" },
+					"target": "accepted",
+					"command": ["moddcorprandombattle start easy"]
+				},
+				{
+					"text": { "text": "Normal" },
+					"target": "accepted",
+					"command": ["moddcorprandombattle start normal"]
+				},
+				{
+					"text": { "text": "Hard" },
+					"target": "accepted",
+					"command": ["moddcorprandombattle start hard"]
+				},
+				{
+					"text": { "text": "Bizarre" },
+					"target": "accepted",
+					"command": ["moddcorprandombattle start bizarre"]
+				},
+				{
+					"text": { "text": "Nevermind" },
+					"target": "cancelled",
+					"command": []
+				}
+			]
+		},
+		{
+			"id": "accepted",
+			"endDialog": true,
+			"speaker": { "text": "Random Battles", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "text": "Good luck!" }]
+		},
+		{
+			"id": "cancelled",
+			"endDialog": true,
+			"speaker": { "text": "Random Battles", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "text": "Come back whenever you're ready." }]
+		}
+	]
+}
