@@ -339,7 +339,14 @@ ServerEvents.commandRegistry(event => {
                 let player = ctx.source.player
                 if (!player) return 0
                 let state = getDailyState(ctx.source.server)
-                state.spot = { dimension: String(player.level.dimension), x: Number(player.x), y: Number(player.y), z: Number(player.z), yaw: Number(player.getYRot()) }
+                let rotation = player.getNbt().Rotation
+                let yaw = rotation && rotation.length >= 1 ? Number(rotation[0]) : NaN
+                if (!isFinite(yaw)) {
+                    console.error("[DAILY BATTLE] Could not read player rotation when setting the spot for " + player.username)
+                    player.tell("§cCould not read your facing. Check the server log.")
+                    return 0
+                }
+                state.spot = { dimension: String(player.level.dimension), x: Number(player.x), y: Number(player.y), z: Number(player.z), yaw: yaw }
                 saveDailyState(ctx.source.server)
                 player.tell("§aDaily challenger spot set. Use /moddcorpdailybattle respawn to move the current challenger.")
                 return 1
