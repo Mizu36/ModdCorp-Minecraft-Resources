@@ -6,18 +6,63 @@ console.info("[MODDCORP] randomBattles.js loaded")
 
 const RANDOM_BATTLE_DIALOG = "random_battles_choice_dialog"
 const RANDOM_BATTLE_LEVEL = 50
-const RANDOM_BATTLE_OFFER_MS = 60000
+global.RANDOM_BATTLE_LEVEL = RANDOM_BATTLE_LEVEL
+const RANDOM_BATTLE_REWARDS = { easy: 500, normal: 750, hard: 1000, random: 750 }
+
+// Heals the player's party and settles the result once a Random Battle ends
+global.finishRandomBattle = function (player, won, difficulty) {
+    releaseRandomBattleLock(String(player.getUuid()))
+    try {
+        let party = Java.loadClass("com.cobblemon.mod.common.Cobblemon").INSTANCE.getStorage().getParty(player.getUuid())
+        party.forEach(pokemon => pokemon.heal())
+    } catch (error) {
+        console.error("[RANDOM BATTLES] Party healing failed for " + player.username + ": " + error)
+        player.tell("§cCould not heal your Pokémon. Check the server log.")
+    }
+    try {
+        if (difficulty === "daily") {
+            global.finishDailyBattle(player, won)
+            return
+        }
+        let reward = RANDOM_BATTLE_REWARDS[difficulty]
+        if (!reward) throw new Error("Invalid difficulty: " + difficulty)
+        if (won) {
+            global.depositIntoPersonalOrCurio(player.level, player, reward)
+            player.setStatusMessage(Text.translatable("sunlit_cobblemon.win_reward", global.formatPrice(reward)))
+        } else {
+            global.handleLeagueLoss(player, reward)
+        }
+    } catch (error) {
+        console.error("[RANDOM BATTLES] Result payment failed for " + player.username + ": " + error)
+        player.tell("§cCould not process your Random Battle result payment. Check the server log.")
+    }
+}
 // Dialog button -> generateRandomTeam difficulty
 const RANDOM_BATTLE_DIFFICULTIES = { easy: "easy", normal: "normal", hard: "hard", bizarre: "random" }
 // CobblemonTrainersEX AI level per difficulty
-const RANDOM_BATTLE_AI_LEVELS = { easy: 8, normal: 8, hard: 9, random: 9 }
+const RANDOM_BATTLE_AI_LEVELS = { easy: 6, normal: 7, hard: 8, random: 8 }
 const RANDOM_BATTLE_STAT_KEYS = ["hp", "attack", "defence", "special_attack", "special_defence", "speed"]
 const RANDOM_BATTLE_NATURES = ["hardy", "lonely", "brave", "adamant", "naughty", "bold", "docile", "relaxed", "impish", "lax",
     "timid", "hasty", "serious", "jolly", "naive", "modest", "mild", "quiet", "bashful", "rash",
     "calm", "gentle", "sassy", "careful", "quirky"]
 
-const randomBattleOffers = {}
-const randomBattleTargets = {}
+const randomBattleLocks = {}
+const randomBattlePlayerLocks = {}
+
+function releaseRandomBattleLock(playerId, expectedLock) {
+    let lock = randomBattlePlayerLocks[playerId]
+    if (!lock || (expectedLock && lock !== expectedLock)) return
+    delete randomBattleLocks[lock.npcId]
+    delete randomBattlePlayerLocks[playerId]
+}
+
+global.isRandomBattleNpcLocked = target => !!randomBattleLocks[String(target.getUuid())]
+
+function randomBattleEligible(player) {
+    if (player.stages.has("e4_complete")) return true
+    player.tell("§cYou must complete the Elite Four before taking a Random Battles challenge.")
+    return false
+}
 
 // Returns { ivs, evs } objects keyed by stat name. `stats` is [hp, atk, def, spa, spd, spe].
 //   easy:        0 IVs, no EVs
@@ -68,17 +113,29 @@ function randomBattleGender(speciesId) {
     }
 }
 
-function randomBattleTrainerJson(team, difficulty) {
+// Rolls the random parts of a member (spread, nature, gender) once so every battle fought with the
+// same team (the daily battle) uses identical Pokemon.
+function prepareRandomBattleTeam(team, difficulty) {
+    team.forEach(member => {
+        member.spread = randomBattleSpread(member.stats, difficulty)
+        member.nature = randomBattleNature(member.stats, difficulty)
+        member.gender = randomBattleGender(member.species)
+    })
+    return team
+}
+global.prepareRandomBattleTeam = prepareRandomBattleTeam
+
+function randomBattleTrainerJson(team, difficulty, name) {
     return {
-        name: "Random Battles",
+        name: name || "Random Battles",
         group: "",
         team: team.map(member => {
-            let spread = randomBattleSpread(member.stats, difficulty)
+            let spread = member.spread || randomBattleSpread(member.stats, difficulty)
             return {
                 species: member.species,
-                gender: randomBattleGender(member.species),
+                gender: member.gender || randomBattleGender(member.species),
                 level: RANDOM_BATTLE_LEVEL,
-                nature: "cobblemon:" + randomBattleNature(member.stats, difficulty),
+                nature: "cobblemon:" + (member.nature || randomBattleNature(member.stats, difficulty)),
                 ability: member.ability,
                 moveset: member.moves,
                 ivs: spread.ivs,
@@ -100,18 +157,23 @@ function randomBattleTrainerJson(team, difficulty) {
     }
 }
 
-// Builds a CobblemonTrainersEX Trainer from a generated team. The 'random' difficulty can produce
-// moves or abilities Cobblemon rejects, so a failed team is regenerated a few times.
-function createRandomBattleTrainer(difficulty) {
+// Builds a CobblemonTrainersEX Trainer from a generated team; throws if Cobblemon rejects it.
+function buildRandomBattleTrainer(team, difficulty, name) {
     let Trainer = Java.loadClass("com.selfdot.cobblemontrainers.trainer.Trainer")
     let CobblemonTrainers = Java.loadClass("com.selfdot.cobblemontrainers.CobblemonTrainers")
     let JsonParser = Java.loadClass("com.google.gson.JsonParser")
+    let json = JSON.stringify(randomBattleTrainerJson(team, difficulty, name))
+    return new Trainer(CobblemonTrainers.INSTANCE, JsonParser.parseString(json))
+}
+global.buildRandomBattleTrainer = buildRandomBattleTrainer
+
+// The 'random' difficulty can produce moves or abilities Cobblemon rejects, so a failed team is regenerated a few times.
+function createRandomBattleTrainer(difficulty, teamSize) {
     for (let attempt = 0; attempt < 3; attempt++) {
-        let team = global.generateRandomTeam(difficulty)
+        let team = global.generateRandomTeam(difficulty, null, null, null, teamSize)
         if (!team || team.length === 0) return null
         try {
-            let json = JSON.stringify(randomBattleTrainerJson(team, difficulty))
-            return new Trainer(CobblemonTrainers.INSTANCE, JsonParser.parseString(json))
+            return buildRandomBattleTrainer(team, difficulty)
         } catch (err) {
             console.error("[RANDOM BATTLES] Team rejected (attempt " + (attempt + 1) + "): " + err + " " + JSON.stringify(team))
         }
@@ -127,61 +189,96 @@ function randomBattlePlayerReady(player) {
 }
 
 function startRandomBattle(server, player, difficultyKey) {
-    let difficulty = RANDOM_BATTLE_DIFFICULTIES[difficultyKey]
-    if (!difficulty) {
-        player.tell("§cUnknown difficulty.")
-        return false
-    }
     let playerId = String(player.getUuid())
-    let UUID = Java.loadClass("java.util.UUID")
-    let offered = randomBattleOffers[playerId]
-    if (!offered || Date.now() - offered > RANDOM_BATTLE_OFFER_MS) {
+    let lock = randomBattlePlayerLocks[playerId]
+    if (!lock || lock.phase !== "dialog") {
         player.tell("§cTalk to the Random Battles NPC first.")
         return false
     }
-    delete randomBattleOffers[playerId]
+    let difficulty = RANDOM_BATTLE_DIFFICULTIES[difficultyKey]
+    if (!difficulty) {
+        releaseRandomBattleLock(playerId, lock)
+        player.tell("§cUnknown difficulty.")
+        return false
+    }
+    if (!randomBattleEligible(player)) {
+        releaseRandomBattleLock(playerId, lock)
+        return false
+    }
+    let UUID = Java.loadClass("java.util.UUID")
     let BattleRegistry = Java.loadClass("com.cobblemon.mod.common.battles.BattleRegistry").INSTANCE
     if (BattleRegistry.getBattleByParticipatingPlayerId(UUID.fromString(playerId)) != null) {
+        releaseRandomBattleLock(playerId, lock)
         player.tell("§cYou are already in a battle.")
         return false
     }
     if (!randomBattlePlayerReady(player)) {
+        releaseRandomBattleLock(playerId, lock)
         player.tell("§cYou need a healthy Pokémon to battle.")
         return false
     }
-    let trainer = createRandomBattleTrainer(difficulty)
+    let trainer
+    try {
+        let partySize = 0
+        let party = global.getPlayerParty(player)
+        if (party) party.forEach(() => { partySize++ })
+        trainer = createRandomBattleTrainer(difficulty, partySize)
+    } catch (err) {
+        console.error("[RANDOM BATTLES] Team generation failed: " + err)
+    }
     if (!trainer) {
+        releaseRandomBattleLock(playerId, lock)
         player.tell("§cCould not generate a team. Check the server log.")
         return false
     }
-    let anchor = player
-    let targetId = randomBattleTargets[playerId]
-    if (targetId) {
-        let npc = player.level.getEntity(UUID.fromString(targetId))
-        if (npc) anchor = npc
+    let anchor = player.level.getEntity(UUID.fromString(lock.npcId))
+    if (!anchor) {
+        releaseRandomBattleLock(playerId, lock)
+        player.tell("§cThe Random Battles NPC is no longer available.")
+        return false
     }
-    global.pendingNpcBattles[playerId] = { randomBattle: true, requestedAt: Date.now(), started: false }
+    let pending = { randomBattle: true, difficulty: difficulty, requestedAt: Date.now(), started: false }
+    global.pendingNpcBattles[playerId] = pending
+    lock.phase = "battle"
     try {
         Java.loadClass("com.selfdot.cobblemontrainers.util.PokemonUtility").startTrainerBattle(player, trainer, anchor)
     } catch (err) {
-        delete global.pendingNpcBattles[playerId]
+        if (global.pendingNpcBattles[playerId] === pending) delete global.pendingNpcBattles[playerId]
+        releaseRandomBattleLock(playerId, lock)
         console.error("[RANDOM BATTLES] Could not start battle: " + err)
         player.tell("§cThe battle could not be started.")
         return false
     }
     // If the battle never started, don't leave a stale pending entry behind
     server.scheduleInTicks(240, () => {
-        let pending = global.pendingNpcBattles[playerId]
-        if (pending && pending.randomBattle && !pending.started) delete global.pendingNpcBattles[playerId]
+        if (global.pendingNpcBattles[playerId] === pending && !pending.started &&
+            !BattleRegistry.getBattleByParticipatingPlayerId(UUID.fromString(playerId))) {
+            delete global.pendingNpcBattles[playerId]
+            releaseRandomBattleLock(playerId, lock)
+            player.tell("§cThe Random Battle did not start. Please try again.")
+        }
     })
     return true
 }
 
 global.handleNpcRandomBattles = (server, player, target) => {
     let playerId = String(player.getUuid())
-    randomBattleOffers[playerId] = Date.now()
-    if (target) randomBattleTargets[playerId] = String(target.getUuid())
+    if (!target) {
+        console.error("[RANDOM BATTLES] Interaction has no NPC target for " + player.username)
+        player.tell("§cThe Random Battles NPC is unavailable. Check the server log.")
+        return
+    }
+    let npcId = String(target.getUuid())
+    if (randomBattleLocks[npcId] || randomBattlePlayerLocks[playerId]) {
+        player.tell("§eThe Random Battles NPC is currently in use.")
+        return
+    }
+    if (!randomBattleEligible(player)) return
+    let lock = { npcId: npcId, playerId: playerId, phase: "dialog" }
+    randomBattleLocks[npcId] = lock
+    randomBattlePlayerLocks[playerId] = lock
     if (Number(server.runCommandSilent(`dialog ${player.getUuid()} show ${player.username} ${RANDOM_BATTLE_DIALOG}`)) < 1) {
+        releaseRandomBattleLock(playerId, lock)
         console.error("[RANDOM BATTLES] Could not show dialog " + RANDOM_BATTLE_DIALOG)
         player.tell("§cCould not open the Random Battles dialog. Check the server log.")
     }
@@ -191,6 +288,15 @@ ServerEvents.commandRegistry(event => {
     const { commands: Commands, arguments: Arguments } = event
     event.register(
         Commands.literal("moddcorprandombattle")
+            .then(Commands.literal("cancel").executes(ctx => {
+                let player = ctx.source.player
+                if (!player) return 0
+                let playerId = String(player.getUuid())
+                let lock = randomBattlePlayerLocks[playerId]
+                if (!lock || lock.phase !== "dialog") return 0
+                releaseRandomBattleLock(playerId, lock)
+                return 1
+            }))
             .then(Commands.literal("start").then(Commands.argument("difficulty", Arguments.STRING.create(event)).executes(ctx => {
                 let player = ctx.source.player
                 if (!player) return 0
@@ -202,8 +308,30 @@ ServerEvents.commandRegistry(event => {
 
 PlayerEvents.loggedOut(event => {
     let playerId = String(event.player.getUuid())
-    delete randomBattleOffers[playerId]
-    delete randomBattleTargets[playerId]
+    let lock = randomBattlePlayerLocks[playerId]
+    if (lock && lock.phase === "dialog") releaseRandomBattleLock(playerId, lock)
+})
+
+let randomBattleLockTicks = 0
+ServerEvents.tick(event => {
+    if (++randomBattleLockTicks % 100 !== 0) return
+    let playerIds = Object.keys(randomBattlePlayerLocks)
+    if (!playerIds.length) return
+    let UUID = Java.loadClass("java.util.UUID")
+    let registry = Java.loadClass("com.cobblemon.mod.common.battles.BattleRegistry").INSTANCE
+    playerIds.forEach(playerId => {
+        let lock = randomBattlePlayerLocks[playerId]
+        if (lock.phase !== "battle") return
+        let pending = global.pendingNpcBattles[playerId]
+        if (pending && !pending.started && Date.now() - pending.requestedAt <= 12000) return
+        if (!registry.getBattleByParticipatingPlayerId(UUID.fromString(playerId))) {
+            if (pending && pending.randomBattle && !pending.started) {
+                delete global.pendingNpcBattles[playerId]
+                console.error("[RANDOM BATTLES] Battle did not start for " + playerId)
+            }
+            releaseRandomBattleLock(playerId, lock)
+        }
+    })
 })
 
 // Loads the JSON data shortly after startup so the first battle doesn't pay for it

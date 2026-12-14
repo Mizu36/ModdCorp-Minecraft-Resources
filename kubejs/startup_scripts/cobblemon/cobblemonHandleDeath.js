@@ -25,7 +25,10 @@ global.cleanupFledNpcBattle = (p) => {
   let pending = global.pendingNpcBattles[String(p.uuid)];
   if (pending && pending.started) {
     delete global.pendingNpcBattles[String(p.uuid)];
-    if (pending.randomBattle) return;
+    if (pending.randomBattle) {
+      if (typeof global.finishRandomBattle === "function") global.finishRandomBattle(p, false, pending.difficulty);
+      return;
+    }
     if (pending.gymGauntlet) {
       global.finishGymGauntletBattle(p.getServer(), p, false);
       return;
@@ -119,9 +122,9 @@ global.handleCobblemonDefeat = (e) => {
   if (pending && pending.started) {
     delete global.pendingNpcBattles[String(pendingPlayer.uuid)];
     if (pending.randomBattle) {
-      // Random Battles give no rewards and no loss fee
       Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " music");
       Utils.server.runCommandSilent("stopsound " + pendingPlayer.username + " record");
+      if (typeof global.finishRandomBattle === "function") global.finishRandomBattle(pendingPlayer, playerWon, pending.difficulty);
       return;
     }
     if (pending.gymGauntlet) {
@@ -359,6 +362,10 @@ StartupEvents.postInit((init) => {
       global.runMusicForLeagueEncounter(player, encounterId);
       let pending = global.pendingNpcBattles[String(player.uuid)];
       if (!pending || !pending.gymGauntlet) global.handleLeagueBattleStart(player, encounterId);
+    } else if (global.pendingNpcBattles[String(player.uuid)] && global.pendingNpcBattles[String(player.uuid)].dailyBattle) {
+      global.runMusicForDailyBattle(player, global.pendingNpcBattles[String(player.uuid)].encounterKey);
+    } else if (global.pendingNpcBattles[String(player.uuid)] && global.pendingNpcBattles[String(player.uuid)].randomBattle) {
+      global.runMusicForRandomBattle(player);
     } else {
       global.runMusicForEncounter(player);
     }

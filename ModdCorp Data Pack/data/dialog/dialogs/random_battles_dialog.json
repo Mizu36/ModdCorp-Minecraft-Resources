@@ -65,6 +65,7 @@
 		{
 			"id": "cancelled",
 			"endDialog": true,
+			"command": ["moddcorprandombattle cancel"],
 			"speaker": { "text": "Random Battles", "color": "white" },
 			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
 			"text": [{ "text": "Come back whenever you're ready." }]

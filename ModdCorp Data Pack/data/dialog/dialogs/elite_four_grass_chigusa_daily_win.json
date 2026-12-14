@@ -1,0 +1,15 @@
+{
+	"id": "elite_four_grass_chigusa_daily_win",
+	"title": "elite_four_grass_chigusa daily win",
+	"description": "dialog.npc.elite_four_grass_chigusa.dialog.daily_win.line_0",
+	"allowClose": false,
+	"entries": [
+		{
+			"id": "start",
+			"endDialog": true,
+			"speaker": { "translate": "dialog.npc.elite_four_grass_chigusa.name", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "translate": "dialog.npc.elite_four_grass_chigusa.dialog.daily_win.line_0" }]
+		}
+	]
+}

@@ -65,13 +65,34 @@ function pickFromCandidates(candidates, target, maxBst, usedSpecies, rng) {
  * picks any available Pokemon. Each member also gets an ability, moves and a held item from
  * generateBuild. Returns an array of { species, name, form, aspects, bst, ability, moves, item, stats },
  * or null if the difficulty is unknown.
- * `candidates`, `rng` and `buildData` are optional (used for testing).
+ * `candidates`, `rng` and `buildData` are optional (used for testing). `teamSize` (1-6) shrinks the team
+ * and the difficulty's max BST by one average BST per missing member.
+ * `options` (all optional):
+ *   type: a type name such as "water"; only Pokemon with that type (dual types included) are picked.
+ *   bst:  { avg, max } replacing the difficulty's BST profile. Unlike the built-in difficulties, `max`
+ *         is the total for the generated team as-is (not scaled by teamSize); see global.getPlayerBstProfile.
+ *         The difficulty still controls abilities, moves, items and spreads. Ignored for "random".
  */
-function generateRandomTeam(difficulty, candidates, rng, buildData) {
+function generateRandomTeam(difficulty, candidates, rng, buildData, teamSize, options) {
+    options = options || {}
     let isRandom = difficulty === "random"
     let diff = difficulties[difficulty]
     if (!diff && !isRandom) return null
+    let size = Math.max(1, Math.min(TEAM_SIZE, Math.floor(teamSize) || TEAM_SIZE))
+    // A smaller team loses one average-BST Pokemon's worth of max BST per missing member.
+    let maxTotal = diff ? diff.max - diff.avg * (TEAM_SIZE - size) : 0
+    let avg = diff ? diff.avg : 0
+    if (diff && options.bst && options.bst.avg > 0 && options.bst.max > 0) {
+        avg = Number(options.bst.avg)
+        maxTotal = Number(options.bst.max)
+    }
     candidates = candidates || loadPokemonCandidates()
+    if (options.type) {
+        let wanted = String(options.type).toLowerCase()
+        let data = buildData || global.loadBuildData()
+        candidates = candidates.filter(c => global.getPokemonTypes(c.variants[0].species, c.variants[0].form, data).indexOf(wanted) !== -1)
+        buildData = data
+    }
     rng = rng || Math.random
 
     let minBst = candidates.reduce((m, c) => Math.min(m, c.bst), Infinity)
@@ -79,16 +100,16 @@ function generateRandomTeam(difficulty, candidates, rng, buildData) {
     let used = {}
     let usedItems = {}
     let sum = 0
-    for (let slot = 0; slot < TEAM_SIZE; slot++) {
+    for (let slot = 0; slot < size; slot++) {
         let choice
         if (isRandom) {
             let open = candidates.filter(c => !used[c.variants[0].species])
             choice = open.length > 0 ? open[Math.floor(rng() * open.length)] : null
         } else {
-            let left = TEAM_SIZE - slot
-            let target = (diff.avg * TEAM_SIZE - sum) / left
+            let left = size - slot
+            let target = (avg * size - sum) / left
             // Leave room for the remaining slots to be filled with the weakest candidate.
-            let maxBst = diff.max - sum - minBst * (left - 1)
+            let maxBst = maxTotal - sum - minBst * (left - 1)
             choice = pickFromCandidates(candidates, target, maxBst, used, rng)
         }
         if (!choice) break
@@ -107,3 +128,22 @@ function generateRandomTeam(difficulty, candidates, rng, buildData) {
 }
 
 global.generateRandomTeam = generateRandomTeam
+
+/**
+ * Sums the base stat totals of every Pokemon in the player's party and returns
+ * { total, count, avg, max } where avg = total / count and max = total. Pass it as `options.bst`
+ * with teamSize = count to build a team scaled to the player. Returns null for an empty party.
+ */
+global.getPlayerBstProfile = function (player) {
+    let party = global.getPlayerParty(player)
+    let total = 0
+    let count = 0
+    if (party) party.forEach(pokemon => {
+        let sum = 0
+        pokemon.getForm().getBaseStats().values().forEach(value => { sum += Number(value) })
+        total += sum
+        count++
+    })
+    if (count === 0) return null
+    return { total: total, count: count, avg: Math.round(total / count), max: total }
+}

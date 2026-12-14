@@ -5,6 +5,16 @@ global.legendaryBattleMusic = ["moddcorp:boss_pokemon_battle_full"];
 global.trainerBattleMusic = ["moddcorp:trainer_battle_full"];
 global.playerBattleMusic = ["moddcorp:player_battle_full"];
 global.leaderBattleMusic =  ["moddcorp:gym_leader_battle_full"];
+// Every registered "_full" battle track, including alt, remix and rematch versions
+global.randomBattleMusic = [
+    "moddcorp:wild_battle_full", "moddcorp:wild_battle_alt_full", "moddcorp:boss_pokemon_battle_full",
+    "moddcorp:trainer_battle_full", "moddcorp:trainer_battle_alt_full", "moddcorp:trainer_battle_remix_full",
+    "moddcorp:expert_battle_full", "moddcorp:player_battle_full",
+    "moddcorp:gym_leader_battle_full", "moddcorp:gym_leader_rematch_full",
+    "moddcorp:elite_four_battle_full", "moddcorp:elite_four_rematch_full",
+    "moddcorp:champion_battle_full", "moddcorp:champion_rematch_full",
+    "moddcorp:boss_battle_full"
+];
 global.legendaryPokemon = [
     "articuno", "zapdos", "moltres", "mewtwo", "mew",
     "raikou", "entei", "suicune", "lugia", "hooh", "celebi",
@@ -42,6 +52,23 @@ global.expandLeagueCommand = function(command, player, encounterId) {
 
 global.runMusicForEncounter = function(player){
     let music = getRandomSong(false);
+    Utils.server.runCommandSilent("stopsound " + player.username + " music");
+    Utils.server.runCommandSilent("stopsound " + player.username + " record");
+    global.playBattleMusic(player, music);
+}
+
+// Plays one of the trainer's own battle themes from leagueConfig (encounterKey is a *_gauntlet entry)
+global.runMusicForDailyBattle = function(player, encounterKey){
+    let encounter = global.leagueConfig[encounterKey];
+    let list = encounter && encounter.battle_music && encounter.battle_music.length ? encounter.battle_music : global.leaderBattleMusic;
+    let music = list[Math.floor(Math.random() * list.length)];
+    Utils.server.runCommandSilent("stopsound " + player.username + " music");
+    Utils.server.runCommandSilent("stopsound " + player.username + " record");
+    global.playBattleMusic(player, music);
+}
+
+global.runMusicForRandomBattle = function(player){
+    let music = global.randomBattleMusic[Math.floor(Math.random() * global.randomBattleMusic.length)];
     Utils.server.runCommandSilent("stopsound " + player.username + " music");
     Utils.server.runCommandSilent("stopsound " + player.username + " record");
     global.playBattleMusic(player, music);

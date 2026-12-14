@@ -1,0 +1,15 @@
+{
+	"id": "elite_four_ghost_acerola_daily_win",
+	"title": "elite_four_ghost_acerola daily win",
+	"description": "dialog.npc.elite_four_ghost_acerola.dialog.daily_win.line_0",
+	"allowClose": false,
+	"entries": [
+		{
+			"id": "start",
+			"endDialog": true,
+			"speaker": { "translate": "dialog.npc.elite_four_ghost_acerola.name", "color": "white" },
+			"portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+			"text": [{ "translate": "dialog.npc.elite_four_ghost_acerola.dialog.daily_win.line_0" }]
+		}
+	]
+}

@@ -375,3 +375,10 @@ function generateBuild(member, difficulty, usedItems, rng, data) {
 }
 
 global.generateBuild = generateBuild
+global.loadBuildData = loadBuildData
+
+// Lowercase types of a catalog entry, e.g. ["water", "flying"]; empty if the species is unknown.
+global.getPokemonTypes = function (speciesId, formName, data) {
+    let learnset = resolveLearnset(speciesId, formName, (data || loadBuildData()).learnsets)
+    return learnset ? learnset.types.map(t => String(t).toLowerCase()) : []
+}

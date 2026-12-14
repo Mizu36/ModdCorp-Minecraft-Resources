@@ -34,13 +34,37 @@ const GauntletBattleRegistry = Java.loadClass("com.cobblemon.mod.common.battles.
 const GauntletComponent = Java.loadClass("net.minecraft.network.chat.Component");
 const gymGauntletOffers = {};
 
-function readGymGauntlet(server) {
+const GAUNTLET_MAX_NPCS = 3;
+
+// Every registered gauntlet NPC has its own state object, so runs can happen in parallel.
+// Older saves hold a single state object, which is read as a one-NPC list.
+function readGymGauntlets(server) {
     let data = server.persistentData;
-    return data.contains(GAUNTLET_DATA_KEY) ? JSON.parse(String(data.getString(GAUNTLET_DATA_KEY))) : null;
+    if (!data.contains(GAUNTLET_DATA_KEY)) return [];
+    let parsed = JSON.parse(String(data.getString(GAUNTLET_DATA_KEY)));
+    if (parsed && Array.isArray(parsed.npcs)) return parsed.npcs;
+    return parsed && parsed.uuid ? [parsed] : [];
+}
+
+function writeGymGauntlets(server, states) {
+    if (states.length === 0) server.persistentData.remove(GAUNTLET_DATA_KEY);
+    else server.persistentData.putString(GAUNTLET_DATA_KEY, JSON.stringify({ npcs: states }));
+}
+
+function readGymGauntletByNpc(server, npcUuid) {
+    return readGymGauntlets(server).find(s => s.uuid === npcUuid) || null;
+}
+
+function readGymGauntletByOwner(server, playerId) {
+    return readGymGauntlets(server).find(s => s.phase !== "idle" && s.owner === playerId) || null;
 }
 
 function saveGymGauntlet(server, state) {
-    server.persistentData.putString(GAUNTLET_DATA_KEY, JSON.stringify(state));
+    let states = readGymGauntlets(server);
+    let index = states.findIndex(s => s.uuid === state.uuid);
+    if (index === -1) states.push(state);
+    else states[index] = state;
+    writeGymGauntlets(server, states);
 }
 
 function gauntletPlayer(server, uuid) {
@@ -105,8 +129,9 @@ function showRoundDialog(server, state, suffix, delay) {
     const runId = state.runId;
     const roundIndex = state.round;
     const phase = state.phase;
+    const npcUuid = state.uuid;
     server.scheduleInTicks(delay, () => {
-        const current = readGymGauntlet(server);
+        const current = readGymGauntletByNpc(server, npcUuid);
         if (!current || current.runId !== runId || current.owner !== owner || current.round !== roundIndex || current.phase !== phase) return;
         const player = gauntletPlayer(server, owner);
         const round = gauntletRound(current);
@@ -123,28 +148,30 @@ function showRoundDialog(server, state, suffix, delay) {
 }
 
 global.isGymGauntletLocked = (server, target) => {
-    const state = readGymGauntlet(server);
-    return !!state && state.phase !== "idle" && state.uuid === String(target.getUuid());
+    const state = readGymGauntletByNpc(server, String(target.getUuid()));
+    return !!state && state.phase !== "idle";
 };
 
 global.handleGymGauntletInteraction = (server, target, player) => {
-    const state = readGymGauntlet(server);
-    if (!state || state.uuid !== String(target.getUuid())) return false;
+    const state = readGymGauntletByNpc(server, String(target.getUuid()));
+    if (!state) return false;
     const playerId = String(player.getUuid());
     if (state.phase !== "idle") {
         player.tell("§eThe Gym Gauntlet is currently in use.");
+    } else if (readGymGauntletByOwner(server, playerId)) {
+        player.tell("§eYou are already running a Gym Gauntlet.");
     } else if (!player.stages.has("e4_complete")) {
         player.tell("§cYou must complete the Elite Four before taking a gauntlet challenge.");
     } else {
-        gymGauntletOffers[playerId] = Date.now();
+        gymGauntletOffers[playerId] = { time: Date.now(), npc: state.uuid };
         showGauntletDialog(server, player, "gym_gauntlet_choice_dialog");
     }
     return true;
 };
 
 function startGymGauntletBattle(server, player) {
-    const state = readGymGauntlet(server);
     const playerId = String(player.getUuid());
+    const state = readGymGauntletByOwner(server, playerId);
     const round = state && gauntletRound(state);
     if (!state || state.owner !== playerId || state.phase !== "intro" || !round) {
         player.tell("§cThat is not the current Gym Gauntlet battle.");
@@ -182,7 +209,7 @@ function startGymGauntletBattle(server, player) {
 }
 
 global.finishGymGauntletBattle = (server, player, won) => {
-    const state = readGymGauntlet(server);
+    const state = readGymGauntletByOwner(server, String(player.getUuid()));
     if (state && state.owner === String(player.getUuid()) && state.phase === "aborting") return;
     if (!state || state.owner !== String(player.getUuid()) || state.phase !== "starting") {
         console.error("[GYM GAUNTLET] Battle ended without a matching active run.");
@@ -209,8 +236,8 @@ ServerEvents.commandRegistry(event => {
                 const player = ctx.source.player;
                 const server = ctx.source.server;
                 if (!player) return 0;
-                if (readGymGauntlet(server)) {
-                    player.tell("§cThe Gym Gauntlet NPC is already registered. If it was deleted, run /moddcorpgymgauntlet forget first.");
+                if (readGymGauntlets(server).length >= GAUNTLET_MAX_NPCS) {
+                    player.tell("§cThe maximum of " + GAUNTLET_MAX_NPCS + " Gym Gauntlet NPCs is already registered. If one was deleted, run /moddcorpgymgauntlet forget first and recreate them.");
                     return 0;
                 }
                 const state = { uuid: String(GauntletUUID.randomUUID()), dimension: String(player.level.dimension),
@@ -233,14 +260,15 @@ ServerEvents.commandRegistry(event => {
                     return 0;
                 }
                 const server = ctx.source.server;
-                const state = readGymGauntlet(server);
                 const playerId = String(player.getUuid());
-                if (!gymGauntletOffers[playerId] || Date.now() - gymGauntletOffers[playerId] > 60000) {
+                const offer = gymGauntletOffers[playerId];
+                if (!offer || Date.now() - offer.time > 60000) {
                     player.tell("§cTalk to the Gym Gauntlet NPC first.");
                     return 0;
                 }
                 delete gymGauntletOffers[playerId];
-                if (!state || state.phase !== "idle" || !validateGymGauntletRounds(player, mode)) {
+                const state = readGymGauntletByNpc(server, offer.npc);
+                if (!state || state.phase !== "idle" || readGymGauntletByOwner(server, playerId) || !validateGymGauntletRounds(player, mode)) {
                     player.tell("§cThe Gym Gauntlet is unavailable.");
                     return 0;
                 }
@@ -284,29 +312,31 @@ ServerEvents.commandRegistry(event => {
             .then(Commands.literal("continue").executes(ctx => {
                 const player = ctx.source.player;
                 if (!player) return 0;
-                const state = readGymGauntlet(ctx.source.server);
-                if (!state || state.phase !== "result" || state.owner !== String(player.getUuid())) return 0;
+                const state = readGymGauntletByOwner(ctx.source.server, String(player.getUuid()));
+                if (!state || state.phase !== "result") return 0;
                 state.phase = state.won ? "advancing" : "aborting";
                 saveGymGauntlet(ctx.source.server, state);
                 return 1;
             }))
             .then(Commands.literal("forget").requires(src => src.hasPermission(2)).executes(ctx => {
                 var forgetServer = ctx.source.server;
-                var old = readGymGauntlet(forgetServer);
-                if (!old) {
+                var olds = readGymGauntlets(forgetServer);
+                if (olds.length === 0) {
                     ctx.source.sendFailure(GauntletComponent.literal("No Gym Gauntlet NPC is registered."));
                     return 0;
                 }
-                if (old.owner) delete global.pendingNpcBattles[old.owner];
+                olds.forEach(old => { if (old.owner) delete global.pendingNpcBattles[old.owner]; });
                 forgetServer.persistentData.remove(GAUNTLET_DATA_KEY);
-                ctx.source.sendSuccess(() => GauntletComponent.literal("Gym Gauntlet registration cleared. Delete the old NPC if it still exists, then run create."), true);
+                ctx.source.sendSuccess(() => GauntletComponent.literal("All Gym Gauntlet registrations cleared. Delete the old NPCs if they still exist, then run create for each."), true);
                 return 1;
             }))
             .then(Commands.literal("reset").requires(src => src.hasPermission(2)).executes(ctx => {
-                const state = readGymGauntlet(ctx.source.server);
-                if (!state) return 0;
-                state.phase = "aborting";
-                saveGymGauntlet(ctx.source.server, state);
+                const states = readGymGauntlets(ctx.source.server);
+                if (states.length === 0) return 0;
+                states.forEach(state => {
+                    state.phase = "aborting";
+                    saveGymGauntlet(ctx.source.server, state);
+                });
                 return 1;
             }))
     );
@@ -314,26 +344,30 @@ ServerEvents.commandRegistry(event => {
 
 PlayerEvents.loggedOut(event => {
     delete gymGauntletOffers[String(event.player.getUuid())];
-    const state = readGymGauntlet(event.player.server);
-    if (state && state.phase !== "idle" && state.owner === String(event.player.getUuid())) {
+    const state = readGymGauntletByOwner(event.player.server, String(event.player.getUuid()));
+    if (state) {
         state.phase = "aborting";
         saveGymGauntlet(event.player.server, state);
     }
 });
 
 ServerEvents.loaded(event => {
-    const state = readGymGauntlet(event.server);
-    if (state && state.phase !== "idle") {
+    readGymGauntlets(event.server).forEach(state => {
+        if (state.phase === "idle") return;
         state.phase = "aborting";
         saveGymGauntlet(event.server, state);
-    }
+    });
 });
 
 let gymGauntletTicks = 0;
 ServerEvents.tick(event => {
     if (++gymGauntletTicks % 20 !== 0) return;
     const server = event.server;
-    const state = readGymGauntlet(server);
+    if (!server.persistentData.contains(GAUNTLET_DATA_KEY)) return;
+    readGymGauntlets(server).forEach(state => tickGymGauntlet(server, state));
+});
+
+function tickGymGauntlet(server, state) {
     if (state && state.phase === "starting" && state.owner) {
         var pending = global.pendingNpcBattles[state.owner];
         if (pending && !pending.started && Date.now() - pending.requestedAt > 10000 && !gauntletBattleActive(state.owner)) {
@@ -392,6 +426,5 @@ ServerEvents.tick(event => {
     delete state.order;
     delete state.mode;
     delete state.round;
-    delete state.won;
     saveGymGauntlet(server, state);
-});
+}

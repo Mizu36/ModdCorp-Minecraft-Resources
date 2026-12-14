@@ -233,10 +233,24 @@ ItemEvents.entityInteracted((e) => {
         e.cancel();
         return;
     }
+    if (npcIds.includes(target.type) && global.isRandomBattleNpcLocked(target)) {
+        if (hand == "MAIN_HAND") player.tell("§eThe Random Battles NPC is currently in use.");
+        e.cancel();
+        return;
+    }
+    if (npcIds.includes(target.type) && global.isDailyBattleNpcLocked(target, player)) {
+        if (hand == "MAIN_HAND") player.tell("§eThe daily challenger is currently in use.");
+        e.cancel();
+        return;
+    }
     if (hand == "OFF_HAND") return;
     if (item.id == 'easy_npc_config_ui:easy_npc_wand') return;
     if (!npcIds.includes(target.type)) return;
     if (hand == "MAIN_HAND") {
+        if (global.handleDailyBattleInteraction(server, target, player)) {
+            e.cancel();
+            return;
+        }
         if (global.handleGymGauntletInteraction(server, target, player)) {
             e.cancel();
             return;

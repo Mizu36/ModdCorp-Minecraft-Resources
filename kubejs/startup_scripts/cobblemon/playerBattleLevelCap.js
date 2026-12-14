@@ -120,9 +120,17 @@ global.preparePlayerLevelCapBattle = event => {
         }
         var player = players[0];
         var encounterId = levelCapEncounter(battle, player);
+        var randomPending = global.pendingNpcBattles && global.pendingNpcBattles[String(player.getUuid())];
+        var isRandomBattle = !!(randomPending && randomPending.randomBattle && Date.now() - randomPending.requestedAt <= 10000);
         var encounter = encounterId && global.leagueConfig && global.leagueConfig[encounterId];
-        if (!encounter || encounter.maxPlayerLevel === undefined || encounter.maxPlayerLevel === null) return true;
-        var cap = Number(encounter.maxPlayerLevel);
+        var cap;
+        if (isRandomBattle) {
+            encounterId = "random_battle";
+            cap = Number(global.RANDOM_BATTLE_LEVEL || 50);
+        } else {
+            if (!encounter || encounter.maxPlayerLevel === undefined || encounter.maxPlayerLevel === null) return true;
+            cap = Number(encounter.maxPlayerLevel);
+        }
         if (!Number.isInteger(cap) || cap < 1 || cap > 100) throw new Error("Invalid maxPlayerLevel for " + encounterId);
 
         var party = levelCapParty(player);
