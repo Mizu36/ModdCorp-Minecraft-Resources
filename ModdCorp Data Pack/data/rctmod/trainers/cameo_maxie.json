@@ -1,0 +1,196 @@
+{
+    "displayName": "Magma Leader Maxie",
+    "identity": "Maxie",
+    "team": [
+        {
+            "species": "cobblemon:camerupt",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:quiet",
+            "ability": "solidrock",
+            "moveset": [
+                "eruption",
+                "earthpower",
+                "ancientpower",
+                "yawn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:rhyperior",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "solidrock",
+            "moveset": [
+                "earthquake",
+                "rockslide",
+                "megahorn",
+                "icepunch"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:torkoal",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:quiet",
+            "ability": "drought",
+            "moveset": [
+                "eruption",
+                "lavaplume",
+                "earthpower",
+                "rapidspin"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:excadrill",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "moldbreaker",
+            "moveset": [
+                "earthquake",
+                "ironhead",
+                "rockslide",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:volcarona",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "flamebody",
+            "moveset": [
+                "quiverdance",
+                "fierydance",
+                "bugbuzz",
+                "gigadrain"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:flygon",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "levitate",
+            "moveset": [
+                "earthquake",
+                "dragonclaw",
+                "uturn",
+                "stoneedge"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

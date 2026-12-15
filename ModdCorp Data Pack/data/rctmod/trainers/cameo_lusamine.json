@@ -1,0 +1,196 @@
+{
+    "displayName": "Aether President Lusamine",
+    "identity": "Lusamine",
+    "team": [
+        {
+            "species": "cobblemon:clefable",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "magicguard",
+            "moveset": [
+                "moonblast",
+                "softboiled",
+                "thunderwave",
+                "flamethrower"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:lilligant",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "chlorophyll",
+            "moveset": [
+                "quiverdance",
+                "gigadrain",
+                "sleeppowder",
+                "petaldance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:mismagius",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "levitate",
+            "moveset": [
+                "shadowball",
+                "mysticalfire",
+                "dazzlinggleam",
+                "nastyplot"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:milotic",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "marvelscale",
+            "moveset": [
+                "scald",
+                "recover",
+                "icebeam",
+                "haze"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:bewear",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "fluffy",
+            "moveset": [
+                "drainpunch",
+                "doubleedge",
+                "icepunch",
+                "earthquake"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:lopunny",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "limber",
+            "moveset": [
+                "highjumpkick",
+                "return",
+                "icepunch",
+                "fakeout"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

@@ -1,0 +1,196 @@
+{
+    "displayName": "Plasma Leader Ghetsis",
+    "identity": "Ghetsis",
+    "team": [
+        {
+            "species": "cobblemon:cofragrigus",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:bold",
+            "ability": "mummy",
+            "moveset": [
+                "shadowball",
+                "willowisp",
+                "toxicspikes",
+                "bodypress"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:seismitoad",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:modest",
+            "ability": "swiftswim",
+            "moveset": [
+                "earthpower",
+                "scald",
+                "sludgewave",
+                "stealthrock"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:elektross",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "levitate",
+            "moveset": [
+                "wildcharge",
+                "flamethrower",
+                "knockoff",
+                "drainpunch"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:drapion",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "sniper",
+            "moveset": [
+                "knockoff",
+                "poisonjab",
+                "earthquake",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:toxicroak",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "dryskin",
+            "moveset": [
+                "drainpunch",
+                "gunkshot",
+                "suckerpunch",
+                "swordsdance"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:hydreigon",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "levitate",
+            "moveset": [
+                "darkpulse",
+                "dracometeor",
+                "flamethrower",
+                "uturn"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}

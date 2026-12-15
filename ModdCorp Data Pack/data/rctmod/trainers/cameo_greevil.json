@@ -1,0 +1,196 @@
+{
+    "displayName": "Grand Master Greevil",
+    "identity": "Greevil",
+    "team": [
+        {
+            "species": "cobblemon:manectric",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "lightningrod",
+            "moveset": [
+                "thunderbolt",
+                "voltswitch",
+                "flamethrower",
+                "snarl"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:swellow",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "guts",
+            "moveset": [
+                "bravebird",
+                "facade",
+                "uturn",
+                "quickattack"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:starmie",
+            "gender": "GENDERLESS",
+            "level": 50,
+            "nature": "cobblemon:timid",
+            "ability": "analytic",
+            "moveset": [
+                "hydropump",
+                "psychic",
+                "icebeam",
+                "recover"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:granbull",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:adamant",
+            "ability": "intimidate",
+            "moveset": [
+                "playrough",
+                "closecombat",
+                "earthquake",
+                "thunderwave"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:altaria",
+            "gender": "FEMALE",
+            "level": 50,
+            "nature": "cobblemon:modest",
+            "ability": "naturalcure",
+            "moveset": [
+                "dragonpulse",
+                "moonblast",
+                "flamethrower",
+                "roost"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        },
+        {
+            "species": "cobblemon:aerodactyl",
+            "gender": "MALE",
+            "level": 50,
+            "nature": "cobblemon:jolly",
+            "ability": "rockhead",
+            "moveset": [
+                "dualwingbeat",
+                "stoneedge",
+                "earthquake",
+                "roost"
+            ],
+            "ivs": {
+                "hp": 31,
+                "attack": 31,
+                "defence": 31,
+                "special_attack": 31,
+                "special_defence": 31,
+                "speed": 31
+            },
+            "evs": {
+                "hp": 0,
+                "attack": 0,
+                "defence": 0,
+                "special_attack": 0,
+                "special_defence": 0,
+                "speed": 0
+            },
+            "shiny": false,
+            "heldItem": "minecraft:air"
+        }
+    ],
+    "winCommand": "",
+    "lossCommand": "",
+    "canOnlyBeatOnce": false,
+    "cooldownSeconds": 0
+}
