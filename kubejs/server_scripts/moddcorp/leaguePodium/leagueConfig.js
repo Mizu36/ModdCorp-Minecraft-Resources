@@ -1954,18 +1954,8 @@ global.leagueConfig = {
     ado_cameo: {
 
         trainerId: "cameo_ado",
-        displayName: "Ado",
+        displayName: "Tenor Owner",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (ado_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     giovanni_cameo: {
@@ -1973,16 +1963,6 @@ global.leagueConfig = {
         trainerId: "cameo_giovanni",
         displayName: "Giovanni",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (giovanni_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     archie_cameo: {
@@ -1990,16 +1970,6 @@ global.leagueConfig = {
         trainerId: "cameo_archie",
         displayName: "Archie",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (archie_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     maxie_cameo: {
@@ -2007,16 +1977,6 @@ global.leagueConfig = {
         trainerId: "cameo_maxie",
         displayName: "Maxie",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (maxie_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     evice_cameo: {
@@ -2024,16 +1984,6 @@ global.leagueConfig = {
         trainerId: "cameo_evice",
         displayName: "Evice",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (evice_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     greevil_cameo: {
@@ -2041,16 +1991,6 @@ global.leagueConfig = {
         trainerId: "cameo_greevil",
         displayName: "Greevil",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (greevil_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     cyrus_cameo: {
@@ -2058,16 +1998,6 @@ global.leagueConfig = {
         trainerId: "cameo_cyrus",
         displayName: "Cyrus",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (cyrus_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     ghetsis_cameo: {
@@ -2075,16 +2005,6 @@ global.leagueConfig = {
         trainerId: "cameo_ghetsis",
         displayName: "Ghetsis",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (ghetsis_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     n_cameo: {
@@ -2092,117 +2012,236 @@ global.leagueConfig = {
         trainerId: "cameo_n",
         displayName: "N",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (n_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     lysandre_cameo: {
 
-        trainerId: "battle_dojo_lysandre",
+        trainerId: "cameo_lysandre",
         displayName: "Lysandre",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (lysandre_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     guzma_cameo: {
 
-        trainerId: "battle_dojo_guzma",
+        trainerId: "cameo_guzma",
         displayName: "Guzma",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (guzma_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     lusamine_cameo: {
 
-        trainerId: "battle_dojo_lusamine",
+        trainerId: "cameo_lusamine",
         displayName: "Lusamine",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (lusamine_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     rose_cameo: {
 
-        trainerId: "battle_dojo_rose",
+        trainerId: "cameo_rose",
         displayName: "Chairman Rose",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (rose_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     sada_cameo: {
 
-        trainerId: "battle_dojo_sada",
+        trainerId: "cameo_sada",
         displayName: "Sada",
         maxPlayerLevel: 50,
-
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (sada_cameo blocked message)",
-        completedMessage:
-            "",
-
-        moneyReward: 3000,
-        moneyLoss: 696,
     },
 
     turo_cameo: {
 
-        trainerId: "battle_dojo_turo",
+        trainerId: "cameo_turo",
         displayName: "Turo",
         maxPlayerLevel: 50,
+    },
 
-        lockedMessage:
-            "",
-        blockedMessage:
-            "If you are seeing this message, report it to Mizu on Discord. This is a bug. (turo_cameo blocked message)",
-        completedMessage:
-            "",
+    shino_cameo: {
 
-        moneyReward: 3000,
-        moneyLoss: 696,
-    }
+        trainerId: "cameo_shino",
+        displayName: "Shino",
+        maxPlayerLevel: 50,
+    },
+
+    ashley_cameo: {
+
+        trainerId: "cameo_ashley",
+        displayName: "Ashley",
+        maxPlayerLevel: 50,
+    },
+
+    kamiya_cameo: {
+
+        trainerId: "cameo_kamiya",
+        displayName: "Kamiya",
+        maxPlayerLevel: 50,
+    },
+
+    kinoko_cameo: {
+
+        trainerId: "cameo_kinoko",
+        displayName: "Kinoko",
+        maxPlayerLevel: 50,
+    },
+
+    tim_cameo: {
+
+        trainerId: "cameo_tim",
+        displayName: "Tim",
+        maxPlayerLevel: 50,
+    },
+
+    voltaire_cameo: {
+
+        trainerId: "cameo_voltaire",
+        displayName: "Voltaire",
+        maxPlayerLevel: 50,
+    },
+
+    glacia_cameo: {
+
+        trainerId: "cameo_glacia",
+        displayName: "Glacia",
+        maxPlayerLevel: 50,
+    },
+
+    maddie_cameo: {
+
+        trainerId: "cameo_maddie",
+        displayName: "Maddie",
+        maxPlayerLevel: 50,
+    },
+
+    chigusa_cameo: {
+
+        trainerId: "cameo_chigusa",
+        displayName: "Chigusa",
+        maxPlayerLevel: 50,
+    },
+
+    acerola_cameo: {
+
+        trainerId: "cameo_acerola",
+        displayName: "Acerola",
+        maxPlayerLevel: 50,
+    },
+
+    silas_cameo: {
+
+        trainerId: "cameo_silas",
+        displayName: "Silas",
+        maxPlayerLevel: 50,
+    },
+
+    ragnar_cameo: {
+
+        trainerId: "cameo_ragnar",
+        displayName: "Ragnar",
+        maxPlayerLevel: 50,
+    },
+
+    mizu_cameo: {
+
+        trainerId: "cameo_mizu",
+        displayName: "Mizu",
+        maxPlayerLevel: 50,
+    },
+
+    housenka_cameo: {
+
+        trainerId: "cameo_housenka",
+        displayName: "Housenka",
+        maxPlayerLevel: 50,
+    },
+
+    kaguya_cameo: {
+
+        trainerId: "cameo_kaguya",
+        displayName: "Kaguya",
+        maxPlayerLevel: 50,
+    },
+
+    reika_cameo: {
+
+        trainerId: "cameo_reika",
+        displayName: "Reika",
+        maxPlayerLevel: 50,
+    },
+
+    ume_cameo: {
+
+        trainerId: "cameo_ume",
+        displayName: "Ume",
+        maxPlayerLevel: 50,
+    },
+
+    darya_cameo: {
+
+        trainerId: "cameo_darya",
+        displayName: "Darya",
+        maxPlayerLevel: 50,
+    },
+
+    ember_cameo: {
+
+        trainerId: "cameo_ember",
+        displayName: "Ember",
+        maxPlayerLevel: 50,
+    },
+
+    hanaori_cameo: {
+
+        trainerId: "cameo_hanaori",
+        displayName: "Hanaori",
+        maxPlayerLevel: 50,
+    },
+
+    verity_cameo: {
+
+        trainerId: "cameo_verity",
+        displayName: "Verity",
+        maxPlayerLevel: 50,
+    },
+
+    farm_cameo: {
+
+        trainerId: "cameo_farm",
+        displayName: "Farm",
+        maxPlayerLevel: 50,
+    },
+
+    lucian_cameo: {
+
+        trainerId: "cameo_lucian",
+        displayName: "Lucian",
+        maxPlayerLevel: 50,
+    },
+
+    morimoto_cameo: {
+
+        trainerId: "cameo_morimoto",
+        displayName: "Morimoto",
+        maxPlayerLevel: 50,
+    },
+
+    oaken_cameo: {
+
+        trainerId: "cameo_oaken",
+        displayName: "Oaken",
+        maxPlayerLevel: 50,
+    },
+
+    willice_cameo: {
+
+        trainerId: "cameo_willice",
+        displayName: "Willice",
+        maxPlayerLevel: 50,
+    },
+
+    nyle_cameo: {
+
+        trainerId: "cameo_nyle",
+        displayName: "Nyle",
+        maxPlayerLevel: 50,
+    },
 };
