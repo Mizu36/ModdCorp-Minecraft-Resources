@@ -128,8 +128,8 @@
         },
         {
             "species": "cobblemon:sawsbuck",
-            "aspects": ["female", "winter"],
-            "gender": "FEMALE",
+            "aspects": ["male", "winter"],
+            "gender": "MALE",
             "level": 50,
             "nature": "cobblemon:jolly",
             "ability": "sapsipper",
