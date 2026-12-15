@@ -62,7 +62,7 @@ const EXCLUDED_MOVES = ["rest", "sleeptalk", "focuspunch", "dreameater", "lastre
     "selfdestruct", "memento", "healingwish", "lunardance", "finalgambit", "destinybond"]
 
 // Extra score multipliers for individual attacks on the optimized difficulties.
-const MOVE_SCORE_MULTIPLIERS = { fakeout: 3, explosion: 0.35 , mistyexplosion: 0.35 }
+const MOVE_SCORE_MULTIPLIERS = { fakeout: 3, explosion: 0.35 , mistyexplosion: 0.35, thrash: 0.7 }
 
 // "pick" is how many of the best scored options the random pick may choose from (0 = any).
 // `optimized` turns on ability-aware scoring and utility moves.
