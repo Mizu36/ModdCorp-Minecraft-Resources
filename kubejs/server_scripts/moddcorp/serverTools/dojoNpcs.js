@@ -58,21 +58,7 @@ function pickFromCandidates(candidates, target, maxBst, usedSpecies, rng) {
     return weighted[weighted.length - 1].c
 }
 
-/**
- * Builds a random team for the given difficulty ("easy" | "normal" | "hard" | "random").
- * Easy/normal/hard: no duplicate species, team BST never exceeds the difficulty max, and each
- * slot targets the BST still needed to reach the difficulty average. "random" ignores BST and
- * picks any available Pokemon. Each member also gets an ability, moves and a held item from
- * generateBuild. Returns an array of { species, name, form, aspects, bst, ability, moves, item, stats },
- * or null if the difficulty is unknown.
- * `candidates`, `rng` and `buildData` are optional (used for testing). `teamSize` (1-6) shrinks the team
- * and the difficulty's max BST by one average BST per missing member.
- * `options` (all optional):
- *   type: a type name such as "water"; only Pokemon with that type (dual types included) are picked.
- *   bst:  { avg, max } replacing the difficulty's BST profile. Unlike the built-in difficulties, `max`
- *         is the total for the generated team as-is (not scaled by teamSize); see global.getPlayerBstProfile.
- *         The difficulty still controls abilities, moves, items and spreads. Ignored for "random".
- */
+
 function generateRandomTeam(difficulty, candidates, rng, buildData, teamSize, options) {
     options = options || {}
     let isRandom = difficulty === "random"
@@ -95,25 +81,35 @@ function generateRandomTeam(difficulty, candidates, rng, buildData, teamSize, op
     }
     rng = rng || Math.random
 
+    if (options.limitLegendary && !Array.isArray(global.legendaryPokemon)) {
+        throw new Error("Cannot generate a limited team without global.legendaryPokemon")
+    }
+    let legendarySpecies = {}
+    if (options.limitLegendary) global.legendaryPokemon.forEach(species => { legendarySpecies[String(species)] = true })
+    let isLegendary = species => !!legendarySpecies[String(species).split(":").pop()]
     let minBst = candidates.reduce((m, c) => Math.min(m, c.bst), Infinity)
     let team = []
     let used = {}
     let usedItems = {}
     let sum = 0
+    let hasLegendary = false
     for (let slot = 0; slot < size; slot++) {
+        let eligible = hasLegendary ? candidates.filter(c => !isLegendary(c.variants[0].species)) : candidates
         let choice
         if (isRandom) {
-            let open = candidates.filter(c => !used[c.variants[0].species])
+            let open = eligible.filter(c => !used[c.variants[0].species])
             choice = open.length > 0 ? open[Math.floor(rng() * open.length)] : null
         } else {
             let left = size - slot
             let target = (avg * size - sum) / left
             // Leave room for the remaining slots to be filled with the weakest candidate.
-            let maxBst = maxTotal - sum - minBst * (left - 1)
-            choice = pickFromCandidates(candidates, target, maxBst, used, rng)
+            let weakest = hasLegendary ? eligible.reduce((m, c) => Math.min(m, c.bst), Infinity) : minBst
+            let maxBst = maxTotal - sum - weakest * (left - 1)
+            choice = pickFromCandidates(eligible, target, maxBst, used, rng)
         }
         if (!choice) break
         let variant = choice.variants[Math.floor(rng() * choice.variants.length)]
+        if (isLegendary(variant.species)) hasLegendary = true
         used[variant.species] = true
         sum += variant.bst
         let member = { species: variant.species, name: variant.name, form: variant.form, aspects: variant.aspects.slice(), bst: variant.bst }

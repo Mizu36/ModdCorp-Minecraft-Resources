@@ -170,7 +170,7 @@ global.buildRandomBattleTrainer = buildRandomBattleTrainer
 // The 'random' difficulty can produce moves or abilities Cobblemon rejects, so a failed team is regenerated a few times.
 function createRandomBattleTrainer(difficulty, teamSize) {
     for (let attempt = 0; attempt < 3; attempt++) {
-        let team = global.generateRandomTeam(difficulty, null, null, null, teamSize)
+        let team = global.generateRandomTeam(difficulty, null, null, null, teamSize, { limitLegendary: true })
         if (!team || team.length === 0) return null
         try {
             return buildRandomBattleTrainer(team, difficulty)
