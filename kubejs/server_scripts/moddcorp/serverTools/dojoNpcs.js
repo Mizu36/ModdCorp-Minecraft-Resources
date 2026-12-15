@@ -10,16 +10,23 @@ const BST_SPREAD = 70 // std deviation (in BST) of the pick weighting around the
 const CATALOG_PATH = "kubejs/config/moddcorp/available_pokemon.json"
 
 let pokemonCandidates = null
+let pokemonCatalog = null
+
+function loadPokemonCatalog() {
+    if (pokemonCatalog) return pokemonCatalog
+    let JsonIO = Java.loadClass("dev.latvian.mods.kubejs.util.JsonIO")
+    let KubeJSMain = Java.loadClass("dev.latvian.mods.kubejs.KubeJS")
+    let path = KubeJSMain.getGameDirectory()["resolve(java.lang.String)"](CATALOG_PATH)
+    pokemonCatalog = JSON.parse(String(JsonIO.readString(path)))
+    return pokemonCatalog
+}
+global.loadPokemonCatalog = loadPokemonCatalog
 
 // Each candidate is one pickable species/form. All cosmetic forms of a randomizeForms species
 // collapse into a single candidate so those species are not overrepresented.
 function loadPokemonCandidates() {
     if (pokemonCandidates) return pokemonCandidates
-    let JsonIO = Java.loadClass("dev.latvian.mods.kubejs.util.JsonIO")
-    let KubeJSMain = Java.loadClass("dev.latvian.mods.kubejs.KubeJS")
-    let path = KubeJSMain.getGameDirectory()["resolve(java.lang.String)"](CATALOG_PATH)
-    let catalog = JSON.parse(String(JsonIO.readString(path)))
-    pokemonCandidates = buildPokemonCandidates(catalog.pokemon)
+    pokemonCandidates = buildPokemonCandidates(loadPokemonCatalog().pokemon)
     return pokemonCandidates
 }
 
@@ -96,7 +103,7 @@ function generateRandomTeam(difficulty, candidates, rng, buildData, teamSize, op
     for (let slot = 0; slot < size; slot++) {
         let eligible = hasLegendary ? candidates.filter(c => !isLegendary(c.variants[0].species)) : candidates
         let choice
-        if (isRandom) {
+        if (isRandom || options.uniformSpecies) {
             let open = eligible.filter(c => !used[c.variants[0].species])
             choice = open.length > 0 ? open[Math.floor(rng() * open.length)] : null
         } else {
