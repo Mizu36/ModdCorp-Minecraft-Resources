@@ -57,11 +57,38 @@ global.isPlayerVsPlayerBattle = (battle) => {
   return actors.length > 1 && actors.every((actor) => String(actor.getType()) === "PLAYER");
 };
 
+global.applyTrainerNicknames = (actors, trainerId) => {
+  let entries = global.trainerNicknames && global.trainerNicknames[trainerId];
+  if (!entries) return;
+  let Component = Java.loadClass("net.minecraft.network.chat.Component");
+  let used = {};
+  actors.forEach((actor) => {
+    if (String(actor.getType()) !== "NPC") return;
+    actor.pokemonList.forEach((bp) => {
+      let pk = bp.originalPokemon;
+      let species = String(pk.species.resourceIdentifier.path);
+      for (let i = 0; i < entries.length; i++) {
+        let en = entries[i];
+        if (used[i] || en.species !== species || en.level !== pk.level) continue;
+        used[i] = true;
+        if (en.nickname) {
+          let name = Component.literal(en.nickname);
+          pk.setNickname(name);
+          if (bp.effectedPokemon !== pk) bp.effectedPokemon.setNickname(name);
+        }
+        break;
+      }
+    });
+  });
+};
+
 const grantFirstBattleStage = (player, stage) => {
   if (!player.stages.has(stage)) player.stages.add(stage);
 };
 
 global.handleCobblemonDefeat = (e) => {
+  if (typeof global.finishNpcDuel === "function" && global.finishNpcDuel(e)) return;
+  if (e.battle.getPlayers().length === 0) return;
   // Player vs player battles only stop the music; no rewards or league logic
   if (global.isPlayerVsPlayerBattle(e.battle)) {
     e.battle.getPlayers().forEach((p) => {
@@ -239,33 +266,14 @@ StartupEvents.postInit((init) => {
   // (generated from the trainer JSONs) before the battle packs its teams.
   try {
     $CobblemonEvents.BATTLE_STARTED_PRE.subscribe("normal", (e) => {
+      if (typeof global.captureNpcDuelBattle === "function") global.captureNpcDuelBattle(e.battle);
       if (e.isCanceled() || !global.preparePlayerLevelCapBattle(e)) return;
       let players = e.battle.getPlayers();
       if (players.length === 0) return;
       let pending = global.pendingNpcBattles[String(players[0].uuid)];
       if (!pending || !pending.trainerId || Date.now() - pending.requestedAt > 10000) return;
-      let entries = global.trainerNicknames && global.trainerNicknames[pending.trainerId];
-      let Component = Java.loadClass("net.minecraft.network.chat.Component");
-      let used = {};
       // Nicknames are matched against the JSON levels, so this must run before the level override below.
-      if (entries) e.battle.getActors().forEach((actor) => {
-        if (String(actor.getType()) !== "NPC") return;
-        actor.pokemonList.forEach((bp) => {
-          let pk = bp.originalPokemon;
-          let species = String(pk.species.resourceIdentifier.path);
-          for (let i = 0; i < entries.length; i++) {
-            let en = entries[i];
-            if (used[i] || en.species !== species || en.level !== pk.level) continue;
-            used[i] = true;
-            if (en.nickname) {
-              let name = Component.literal(en.nickname);
-              pk.setNickname(name);
-              if (bp.effectedPokemon !== pk) bp.effectedPokemon.setNickname(name);
-            }
-            break;
-          }
-        });
-      });
+      global.applyTrainerNicknames(e.battle.getActors(), pending.trainerId);
 
       // Scale the trainer's team to the player's party based on averageAboveLevel in leagueConfig:
       // undefined or -1 = use team as is, 0 = always scale, N = scale only when the party average > N.
@@ -310,6 +318,7 @@ StartupEvents.postInit((init) => {
   }
 
   $CobblemonEvents.BATTLE_STARTED_POST.subscribe("normal", (e) => {
+    if (typeof global.configureNpcDuelBattle === "function") global.configureNpcDuelBattle(e.battle);
     let players = e.battle.getPlayers();
     let trainer;
 

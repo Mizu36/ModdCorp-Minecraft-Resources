@@ -229,6 +229,10 @@ const handleNpc = (e, npcId, level, server, target, player, item) => {
 ItemEvents.entityInteracted((e) => {
     const { hand, player, item, level, target, server } = e;
     if (player.isFake()) return;
+    if (npcIds.includes(target.type) && typeof global.isNpcDuelEntity === "function" && global.isNpcDuelEntity(server, target)) {
+        e.cancel();
+        return;
+    }
     if (npcIds.includes(target.type) && global.isGymGauntletLocked(server, target)) {
         e.cancel();
         return;
