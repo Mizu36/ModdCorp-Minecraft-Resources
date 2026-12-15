@@ -231,6 +231,13 @@ ItemEvents.entityInteracted((e) => {
     if (player.isFake()) return;
     if (npcIds.includes(target.type) && typeof global.isNpcDuelEntity === "function" && global.isNpcDuelEntity(server, target)) {
         e.cancel();
+        if (hand == "MAIN_HAND") {
+            if (typeof global.spectateNpcDuel === "function") global.spectateNpcDuel(player);
+            else {
+                console.error("[NPC DUEL] Spectating handler is unavailable.");
+                player.tell("§cCould not spectate the NPC battle. Check the server log.");
+            }
+        }
         return;
     }
     if (npcIds.includes(target.type) && global.isGymGauntletLocked(server, target)) {
