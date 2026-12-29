@@ -267,7 +267,16 @@ StartupEvents.postInit((init) => {
   try {
     $CobblemonEvents.BATTLE_STARTED_PRE.subscribe("normal", (e) => {
       if (typeof global.captureNpcDuelBattle === "function") global.captureNpcDuelBattle(e.battle);
-      if (e.isCanceled() || !global.preparePlayerLevelCapBattle(e)) return;
+      if (e.isCanceled()) return;
+      if (typeof global.shouldCancelTournamentPlayerBattle === "function" &&
+          global.shouldCancelTournamentPlayerBattle(e.battle)) {
+        e.cancel();
+        e.battle.getPlayers().forEach(player => {
+          player.tell("§cTournament entrants can battle each other only during their scheduled match.")
+        });
+        return;
+      }
+      if (!global.preparePlayerLevelCapBattle(e)) return;
       let players = e.battle.getPlayers();
       if (players.length === 0) return;
       let pending = global.pendingNpcBattles[String(players[0].uuid)];
@@ -320,6 +329,7 @@ StartupEvents.postInit((init) => {
   $CobblemonEvents.BATTLE_STARTED_POST.subscribe("normal", (e) => {
     if (typeof global.configureNpcDuelBattle === "function") global.configureNpcDuelBattle(e.battle);
     let players = e.battle.getPlayers();
+    if (typeof global.isTournamentBattle === "function" && global.isTournamentBattle(e.battle)) return;
     let trainer;
 
     e.battle.getActors().forEach((actor) => {
@@ -380,14 +390,15 @@ StartupEvents.postInit((init) => {
     }
   });
 
-  // Trainer-side Pokémon must not drop their held items on faint (wild Pokémon still do).
+  // NPC and tournament Pokémon must not drop held items on faint (wild Pokémon still do).
   // Cobblemon drops the held item in PokemonServerDelegate.updatePostDeath after the death animation,
   // so clearing it when the faint is reported in battle prevents the drop.
   try {
     $CobblemonEvents.BATTLE_FAINTED.subscribe("normal", (e) => {
       let killed = e.killed;
       let actor = killed.actor;
-      if (String(actor.getType()) !== "NPC") return;
+      if (String(actor.getType()) !== "NPC" &&
+          !(typeof global.isTournamentBattle === "function" && global.isTournamentBattle(e.battle))) return;
       killed.originalPokemon.removeHeldItem();
       killed.effectedPokemon.removeHeldItem();
       let entity = killed.entity;
@@ -399,13 +410,40 @@ StartupEvents.postInit((init) => {
 
   $CobblemonEvents.BATTLE_VICTORY.subscribe("normal", (e) => {
     e.battle.getPlayers().forEach((player) => global.queuePlayerLevelCapRecovery(player.getServer(), player));
+    if (typeof global.isTournamentBattle === "function" && global.isTournamentBattle(e.battle)) {
+      let server = Utils.server;
+      server.scheduleInTicks(21, () => {
+        e.battle.getPlayers().forEach((player) => {
+          let party = Java.loadClass("com.cobblemon.mod.common.Cobblemon").INSTANCE
+            .getStorage().getParty(player.getUuid()).toGappyList();
+          for (let i = 0; i < party.size(); i++) {
+            let pokemon = party.get(i);
+            if (pokemon) pokemon.heal();
+          }
+        });
+      });
+    }
     global.handleCobblemonDefeat(e);
   });
 
   // Forfeits/flees don't fire a victory event, so clear the pending NPC battle here to free the NPC
   try {
     $CobblemonEvents.BATTLE_FLED.subscribe("normal", (e) => {
+      let tournamentBattle = typeof global.isTournamentBattle === "function" && global.isTournamentBattle(e.battle);
+      if (typeof global.finishNpcDuelFled === "function") global.finishNpcDuelFled(e);
       e.battle.getPlayers().forEach((p) => global.cleanupFledNpcBattle(p));
+      if (tournamentBattle) {
+        Utils.server.scheduleInTicks(21, () => {
+          e.battle.getPlayers().forEach((player) => {
+            let party = Java.loadClass("com.cobblemon.mod.common.Cobblemon").INSTANCE
+              .getStorage().getParty(player.getUuid()).toGappyList();
+            for (let i = 0; i < party.size(); i++) {
+              let pokemon = party.get(i);
+              if (pokemon) pokemon.heal();
+            }
+          });
+        });
+      }
     });
   } catch (err) {
     console.warn("[NPC BATTLE] could not subscribe to BATTLE_FLED: " + err);

@@ -108,7 +108,8 @@ global.preparePlayerLevelCapBattle = event => {
             var player = players[i];
             if (!global.restorePlayerLevelCap(player)) throw new Error("Previous recovery is incomplete.");
         }
-        if (players.length !== 1) {
+        var tournamentBattle = typeof global.isTournamentBattle === "function" && global.isTournamentBattle(battle);
+        if (players.length !== 1 && !tournamentBattle) {
             for (var n = 0; n < players.length; n++) {
                 var multiId = levelCapEncounter(battle, players[n]);
                 var multiEncounter = multiId && global.leagueConfig && global.leagueConfig[multiId];
@@ -118,64 +119,69 @@ global.preparePlayerLevelCapBattle = event => {
             }
             return true;
         }
-        var player = players[0];
-        var encounterId = levelCapEncounter(battle, player);
-        var randomPending = global.pendingNpcBattles && global.pendingNpcBattles[String(player.getUuid())];
-        var isRandomBattle = !!(randomPending && randomPending.randomBattle && Date.now() - randomPending.requestedAt <= 10000);
-        var encounter = encounterId && global.leagueConfig && global.leagueConfig[encounterId];
-        var cap;
-        if (isRandomBattle) {
-            encounterId = "random_battle";
-            cap = Number(global.RANDOM_BATTLE_LEVEL || 50);
-        } else {
-            if (!encounter || encounter.maxPlayerLevel === undefined || encounter.maxPlayerLevel === null) return true;
-            cap = Number(encounter.maxPlayerLevel);
-        }
-        if (!Number.isInteger(cap) || cap < 1 || cap > 100) throw new Error("Invalid maxPlayerLevel for " + encounterId);
+        for (var playerIndex = 0; playerIndex < players.length; playerIndex++) {
+            var player = players[playerIndex];
+            var encounterId = levelCapEncounter(battle, player);
+            var randomPending = global.pendingNpcBattles && global.pendingNpcBattles[String(player.getUuid())];
+            var isRandomBattle = !!(randomPending && randomPending.randomBattle && Date.now() - randomPending.requestedAt <= 10000);
+            var encounter = encounterId && global.leagueConfig && global.leagueConfig[encounterId];
+            var cap;
+            if (tournamentBattle) {
+                encounterId = "tournament";
+                cap = 50;
+            } else if (isRandomBattle) {
+                encounterId = "random_battle";
+                cap = Number(global.RANDOM_BATTLE_LEVEL || 50);
+            } else {
+                if (!encounter || encounter.maxPlayerLevel === undefined || encounter.maxPlayerLevel === null) return true;
+                cap = Number(encounter.maxPlayerLevel);
+            }
+            if (!Number.isInteger(cap) || cap < 1 || cap > 100) throw new Error("Invalid maxPlayerLevel for " + encounterId);
 
-        var party = levelCapParty(player);
-        var partyById = {};
-        for (var j = 0; j < party.size(); j++) {
-            var pokemon = party.get(j);
-            if (pokemon) partyById[String(pokemon.getUuid())] = pokemon;
-        }
-        var playerActors = 0;
-        battle.getActors().forEach(actor => {
-            if (String(actor.getType()) !== "PLAYER") return;
-            playerActors++;
-            actor.pokemonList.forEach(bp => {
-                var original = bp.originalPokemon;
-                var member = partyById[String(original.getUuid())];
-                if (!member || !LevelCapObjects.equals(member, original) || !LevelCapObjects.equals(member, bp.effectedPokemon)) {
-                    throw new Error("Player battle Pokémon does not reference its party Pokémon.");
-                }
+            var party = levelCapParty(player);
+            var partyById = {};
+            for (var j = 0; j < party.size(); j++) {
+                var pokemon = party.get(j);
+                if (pokemon) partyById[String(pokemon.getUuid())] = pokemon;
+            }
+            var playerActors = 0;
+            battle.getActors().forEach(actor => {
+                if (String(actor.getType()) !== "PLAYER" || String(actor.getUuid()) !== String(player.getUuid())) return;
+                playerActors++;
+                actor.pokemonList.forEach(bp => {
+                    var original = bp.originalPokemon;
+                    var member = partyById[String(original.getUuid())];
+                    if (!member || !LevelCapObjects.equals(member, original) || !LevelCapObjects.equals(member, bp.effectedPokemon)) {
+                        throw new Error("Player battle Pokémon does not reference its party Pokémon.");
+                    }
+                });
             });
-        });
-        if (playerActors !== 1) throw new Error("Expected one player battle actor.");
+            if (playerActors !== 1) throw new Error("Expected one battle actor for player " + player.getUuid());
 
-        global.activePlayerLevelCaps[String(player.getUuid())] = {
-            battleId: String(battle.getBattleId()), encounterId: String(encounterId), startedAt: Date.now()
-        };
-        for (var k = 0; k < party.size(); k++) {
-            var pokemon = party.get(k);
-            if (!pokemon || Number(pokemon.getLevel()) <= cap) continue;
-            var level = Number(pokemon.getLevel());
-            var experience = Number(pokemon.getExperience());
-            if (Number(pokemon.getExperienceGroup().getLevel(experience)) !== level) {
-                throw new Error("Level and experience disagree for Pokémon " + pokemon.getUuid());
+            global.activePlayerLevelCaps[String(player.getUuid())] = {
+                battleId: String(battle.getBattleId()), encounterId: String(encounterId), startedAt: Date.now()
+            };
+            for (var k = 0; k < party.size(); k++) {
+                var pokemon = party.get(k);
+                if (!pokemon || Number(pokemon.getLevel()) <= cap) continue;
+                var level = Number(pokemon.getLevel());
+                var experience = Number(pokemon.getExperience());
+                if (Number(pokemon.getExperienceGroup().getLevel(experience)) !== level) {
+                    throw new Error("Level and experience disagree for Pokémon " + pokemon.getUuid());
+                }
+                var previous = levelCapBackup(pokemon);
+                if (!previous || previous.level !== level || previous.experience !== experience) {
+                    var backup = new LevelCapCompoundTag();
+                    backup.putString("uuid", String(pokemon.getUuid()));
+                    backup.putInt("level", level);
+                    backup.putInt("experience", experience);
+                    backup.putInt("cap", cap);
+                    pokemon.getPersistentData().put(LEVEL_CAP_BACKUP, backup);
+                }
+                var health = Number(pokemon.getCurrentHealth());
+                pokemon.setLevel(cap);
+                if (health > 0 && Number(pokemon.getCurrentHealth()) === 0) pokemon.setCurrentHealth(1);
             }
-            var previous = levelCapBackup(pokemon);
-            if (!previous || previous.level !== level || previous.experience !== experience) {
-                var backup = new LevelCapCompoundTag();
-                backup.putString("uuid", String(pokemon.getUuid()));
-                backup.putInt("level", level);
-                backup.putInt("experience", experience);
-                backup.putInt("cap", cap);
-                pokemon.getPersistentData().put(LEVEL_CAP_BACKUP, backup);
-            }
-            var health = Number(pokemon.getCurrentHealth());
-            pokemon.setLevel(cap);
-            if (health > 0 && Number(pokemon.getCurrentHealth()) === 0) pokemon.setCurrentHealth(1);
         }
         return true;
     } catch (error) {
