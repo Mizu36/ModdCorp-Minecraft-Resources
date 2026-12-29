@@ -27,6 +27,16 @@ const GAUNTLET_MODES = {
     full: { rounds: fullLeagueGauntletRounds, label: "Full League Gauntlet", stages: ["gym_leader_rematch_gauntlet_complete", "elite_four_rematch_gauntlet_complete", "full_league_gauntlet_complete"] },
 };
 const GAUNTLET_DATA_KEY = "moddcorp_gym_gauntlet";
+const GAUNTLET_REWARDS_KEY = "moddcorp_gauntlet_rewards";
+const GAUNTLET_CANDIES = [
+    "cobblemon:courage_candy", "cobblemon:health_candy", "cobblemon:mighty_candy",
+    "cobblemon:quick_candy", "cobblemon:smart_candy", "cobblemon:tough_candy"
+];
+const GAUNTLET_REWARDS = {
+    gyms: { medallions: 5, patches: 1, branches: [1, 3], candies: [1, 4], xp: [5, 10], pack: "sunlit_cobblemon:greater_tm_pack", packs: 2 },
+    elite_four: { medallions: 3, patches: 1, branches: [1, 3], candies: [1, 4], xp: [5, 10], pack: "sunlit_cobblemon:greater_tm_pack", packs: 2 },
+    full: { medallions: 10, patches: 2, branches: [2, 5], candies: [2, 8], xp: [5, 20], pack: "sunlit_cobblemon:prismatic_tm_pack", packs: 1 }
+};
 const GAUNTLET_HOST_PRESET = "easy_npc:preset/humanoid/gym_gauntlet.npc.nbt";
 const GauntletUUID = Java.loadClass("java.util.UUID");
 const GauntletResourceLocation = Java.loadClass("net.minecraft.resources.ResourceLocation");
@@ -35,6 +45,91 @@ const GauntletComponent = Java.loadClass("net.minecraft.network.chat.Component")
 const gymGauntletOffers = {};
 
 const GAUNTLET_MAX_NPCS = 3;
+
+function readGauntletRewards(player) {
+    let data = player.persistentData;
+    return data.contains(GAUNTLET_REWARDS_KEY)
+        ? JSON.parse(String(data.getString(GAUNTLET_REWARDS_KEY)))
+        : { completed: {}, lastRuns: {}, pending: [] };
+}
+
+function saveGauntletRewards(player, rewards) {
+    player.persistentData.putString(GAUNTLET_REWARDS_KEY, JSON.stringify(rewards));
+}
+
+function gauntletRandomCount(range) {
+    return range[0] + Math.floor(Math.random() * (range[1] - range[0] + 1));
+}
+
+function makeGauntletRewardItems(mode, first) {
+    const config = GAUNTLET_REWARDS[mode];
+    if (!config) throw new Error("Unknown reward mode: " + mode);
+    let items = [];
+    function add(id, count) {
+        let existing = items.find(item => item.id === id);
+        if (existing) existing.count += count;
+        else items.push({ id: id, count: count });
+    }
+    if (first) {
+        add("sunlit_cobblemon:sunlit_league_medallion", config.medallions);
+        add("unimplemented_items:ability_patch", config.patches);
+    }
+    add("sunlit_cobblemon:sun_essence", 1);
+    add("sunlit_cobblemon:mystica_branch", gauntletRandomCount(config.branches));
+    let candyCount = gauntletRandomCount(config.candies);
+    for (let i = 0; i < candyCount; i++) add(GAUNTLET_CANDIES[Math.floor(Math.random() * GAUNTLET_CANDIES.length)], 1);
+    add("cobblemon:exp_candy_xl", gauntletRandomCount(config.xp));
+    add(config.pack, config.packs);
+    if (mode === "full") add("unimplemented_items:bottle_cap", 1);
+    return items;
+}
+
+function makeGauntletRewardChest(items) {
+    let contents = items.map((item, slot) => {
+        if (!item || typeof item.id !== "string" || !/^[a-z0-9_.-]+:[a-z0-9_./-]+$/.test(item.id) ||
+            !Number.isInteger(item.count) || item.count < 1 || item.count > 64 || Item.of(item.id, item.count).isEmpty()) {
+            throw new Error("Invalid gauntlet reward: " + JSON.stringify(item));
+        }
+        return `{Count:${item.count}b,Slot:${slot}b,id:"${item.id}"}`;
+    });
+    if (contents.length > 27) throw new Error("Too many items for gauntlet reward chest");
+    let chest = Item.of("minecraft:chest",
+        `{BlockEntityTag:{Items:[${contents.join(",")}]},display:{Name:'{"text":"Gauntlet Rewards","color":"gold","italic":false}',Lore:['{"text":"Place to open","color":"gray"}']}}`);
+    if (chest.isEmpty()) throw new Error("Could not create gauntlet reward chest");
+    return chest;
+}
+
+function deliverGauntletRewards(player) {
+    try {
+        let rewards = readGauntletRewards(player);
+        while (rewards.pending.length > 0) {
+            let chest = makeGauntletRewardChest(rewards.pending[0]);
+            if (!player.getInventory().add(chest)) {
+                player.tell("§eYour gauntlet reward chest is waiting. Free an inventory slot and speak to the Gauntlet NPC.");
+                return false;
+            }
+            rewards.pending.shift();
+            saveGauntletRewards(player, rewards);
+            player.tell("§aYou received a gauntlet reward chest! Place it to open it.");
+        }
+        return true;
+    } catch (error) {
+        console.error("[GYM GAUNTLET] Reward delivery failed for " + player.username + ": " + error);
+        player.tell("§cYour gauntlet reward could not be delivered. Contact an administrator and check the server log.");
+        return false;
+    }
+}
+
+function queueGauntletReward(player, state) {
+    let rewards = readGauntletRewards(player);
+    if (rewards.lastRuns[state.mode] === state.runId) return;
+    let items = makeGauntletRewardItems(state.mode, !rewards.completed[state.mode]);
+    makeGauntletRewardChest(items);
+    rewards.pending.push(items);
+    rewards.completed[state.mode] = true;
+    rewards.lastRuns[state.mode] = state.runId;
+    saveGauntletRewards(player, rewards);
+}
 
 // Every registered gauntlet NPC has its own state object, so runs can happen in parallel.
 // Older saves hold a single state object, which is read as a one-NPC list.
@@ -155,6 +250,7 @@ global.isGymGauntletLocked = (server, target) => {
 global.handleGymGauntletInteraction = (server, target, player) => {
     const state = readGymGauntletByNpc(server, String(target.getUuid()));
     if (!state) return false;
+    deliverGauntletRewards(player);
     const playerId = String(player.getUuid());
     if (state.phase !== "idle") {
         player.tell("§eThe Gym Gauntlet is currently in use.");
@@ -351,6 +447,10 @@ PlayerEvents.loggedOut(event => {
     }
 });
 
+PlayerEvents.loggedIn(event => {
+    if (event.player.persistentData.contains(GAUNTLET_REWARDS_KEY)) deliverGauntletRewards(event.player);
+});
+
 ServerEvents.loaded(event => {
     readGymGauntlets(event.server).forEach(state => {
         if (state.phase === "idle") return;
@@ -413,8 +513,18 @@ function tickGymGauntlet(server, state) {
     if (!replaceGauntletPreset(server, state, GAUNTLET_HOST_PRESET)) return;
     if (player && state.phase === "advancing") {
         var completedMode = GAUNTLET_MODES[state.mode];
+        try {
+            queueGauntletReward(player, state);
+        } catch (error) {
+            console.error("[GYM GAUNTLET] Could not queue rewards for " + player.username + ": " + error);
+            player.tell("§cYour gauntlet rewards could not be prepared. Contact an administrator and check the server log.");
+            state.phase = "error";
+            saveGymGauntlet(server, state);
+            return;
+        }
         completedMode.stages.forEach(stage => player.stages.add(stage));
         player.tell("§aYou completed the " + completedMode.label + "!");
+        deliverGauntletRewards(player);
     }
     if (state.owner) {
         var remainingBattle = global.pendingNpcBattles[state.owner];
