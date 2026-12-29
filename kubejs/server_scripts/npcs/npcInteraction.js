@@ -228,17 +228,46 @@ const handleNpc = (e, npcId, level, server, target, player, item) => {
 
 ItemEvents.entityInteracted((e) => {
     const { hand, player, item, level, target, server } = e;
+    const isMainHand = String(hand) === "MAIN_HAND";
     if (player.isFake()) return;
-    if (npcIds.includes(target.type) && typeof global.isNpcDuelEntity === "function" && global.isNpcDuelEntity(server, target)) {
-        e.cancel();
-        if (hand == "MAIN_HAND") {
-            if (typeof global.spectateNpcDuel === "function") global.spectateNpcDuel(player);
-            else {
-                console.error("[NPC DUEL] Spectating handler is unavailable.");
-                player.tell("§cCould not spectate the NPC battle. Check the server log.");
+    let isTournamentOrganizer = false
+    if (typeof global.isTournamentOrganizer === "function") {
+        try {
+            isTournamentOrganizer = global.isTournamentOrganizer(target)
+        } catch (error) {
+            console.error("[TOURNAMENT ORGANIZER] Could not identify the interacted entity: " + error)
+            player.tell("§cCould not identify the Tournament Organizer. Check the server log.")
+        }
+    }
+    if (isTournamentOrganizer) {
+        if (isMainHand) {
+            try {
+                global.handleTournamentOrganizer(server, player, target)
+            } catch (error) {
+                console.error("[TOURNAMENT ORGANIZER] Interaction failed: " + error)
+                player.tell("§cTournament Organizer interaction failed. Check the server log.")
             }
         }
+        e.cancel();
+    }
+    if (hand == "MAIN_HAND" && typeof global.handleTournamentPlayerChallenge === "function" &&
+        global.handleTournamentPlayerChallenge(server, player, target)) {
+        e.cancel();
         return;
+    }
+    if (npcIds.includes(target.type) && typeof global.isNpcDuelEntity === "function" && global.isNpcDuelEntity(server, target)) {
+        if (isMainHand) {
+            let handled = typeof global.handleNpcTournamentInteraction === "function" &&
+                global.handleNpcTournamentInteraction(server, player, target);
+            if (!handled) {
+                if (typeof global.spectateNpcDuel === "function") global.spectateNpcDuel(player);
+                else {
+                    console.error("[NPC DUEL] Spectating handler is unavailable.");
+                    player.tell("§cCould not spectate the NPC battle. Check the server log.");
+                }
+            }
+        }
+        e.cancel();
     }
     if (npcIds.includes(target.type) && global.isGymGauntletLocked(server, target)) {
         e.cancel();
