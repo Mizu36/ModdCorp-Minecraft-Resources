@@ -17,7 +17,7 @@ $AssetName     = 'ModdCorp-Required-Assets.zip'
 $LocalZipNames = @('ModdCorp-Required-Assets.zip', 'ModdCorp Required Assets.zip')
 
 # Only these folders (relative to the instance) are copied out of the zip; everything else in the instance is left alone.
-$FoldersToInstall = @('config', 'kubejs\startup_scripts', 'resourcepacks')
+$FoldersToInstall = @('config', 'kubejs\startup_scripts', 'kubejs\client_scripts', 'resourcepacks')
 
 # Files to delete from the instance on every install, relative to the instance folder.
 # Add scripts you have removed or merged so stale copies don't linger and crash the pack. Missing files are ignored.
