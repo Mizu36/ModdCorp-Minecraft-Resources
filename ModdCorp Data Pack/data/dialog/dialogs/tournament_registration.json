@@ -1,0 +1,28 @@
+{
+  "id": "tournament_registration",
+  "title": "Tournament Organizer",
+  "description": "Tournament registration",
+  "allowClose": true,
+  "entries": [
+    {
+      "id": "registration",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Tournament registration is open. Entry costs 10,000. You may join or withdraw here. The creator may start a private tournament early or cancel during registration." }],
+      "options": [
+        { "text": { "text": "Join Tournament" }, "target": "closed", "command": ["moddcorptournament organizer join"] },
+        { "text": { "text": "Withdraw" }, "target": "closed", "command": ["moddcorptournament organizer leave"] },
+        { "text": { "text": "Start Private Tournament Now" }, "target": "closed", "command": ["moddcorptournament organizer startnow"] },
+        { "text": { "text": "Cancel Tournament" }, "target": "closed", "command": ["moddcorptournament organizer cancelregistration"] },
+        { "text": { "text": "Close" }, "target": "closed", "command": ["moddcorptournament organizer cancel"] }
+      ]
+    },
+    {
+      "id": "closed",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Thank you." }]
+    }
+  ]
+}

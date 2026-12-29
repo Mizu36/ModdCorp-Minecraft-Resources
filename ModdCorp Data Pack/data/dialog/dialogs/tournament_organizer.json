@@ -1,0 +1,108 @@
+{
+  "id": "tournament_organizer",
+  "title": "Tournament Organizer",
+  "description": "Tournament Organizer",
+  "allowClose": false,
+  "entries": [
+    {
+      "id": "start",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Would you like to create a tournament?" }],
+      "options": [
+        { "text": { "text": "Create Tournament" }, "target": "type", "command": [] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "type",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "What kind of tournament would you like?" }],
+      "options": [
+        { "text": { "text": "Player Tournament" }, "target": "privacy", "command": ["moddcorptournament organizer type player"] },
+        { "text": { "text": "NPC Tournament" }, "target": "npc_size", "command": ["moddcorptournament organizer type npc"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "privacy",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Should this tournament be public or private? Anyone may join either tournament." }],
+      "options": [
+        { "text": { "text": "Public" }, "target": "player_size", "command": ["moddcorptournament organizer privacy public"] },
+        { "text": { "text": "Private" }, "target": "player_size", "command": ["moddcorptournament organizer privacy private"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "npc_size",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "How many participants?" }],
+      "options": [
+        { "text": { "text": "4" }, "target": "npc_teams", "command": ["moddcorptournament organizer size 4"] },
+        { "text": { "text": "8" }, "target": "npc_teams", "command": ["moddcorptournament organizer size 8"] },
+        { "text": { "text": "12" }, "target": "npc_teams", "command": ["moddcorptournament organizer size 12"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "player_size",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "How many participants? You will pay 10,000 to register. Any empty places will be filled by NPCs after five minutes." }],
+      "options": [
+        { "text": { "text": "4" }, "target": "player_teams", "command": ["moddcorptournament organizer size 4"] },
+        { "text": { "text": "8" }, "target": "player_teams", "command": ["moddcorptournament organizer size 8"] },
+        { "text": { "text": "12" }, "target": "player_teams", "command": ["moddcorptournament organizer size 12"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "npc_teams",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Should the NPCs use their normal Pokémon pools or completely random teams?" }],
+      "options": [
+        { "text": { "text": "Normal" }, "target": "accepted", "command": ["moddcorptournament organizer start normal"] },
+        { "text": { "text": "Random" }, "target": "accepted", "command": ["moddcorptournament organizer start random"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "player_teams",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Choose the team generation style for NPCs filling the bracket." }],
+      "options": [
+        { "text": { "text": "Normal" }, "target": "player_accepted", "command": ["moddcorptournament organizer register normal"] },
+        { "text": { "text": "Random" }, "target": "player_accepted", "command": ["moddcorptournament organizer register random"] },
+        { "text": { "text": "Cancel" }, "target": "cancelled", "command": [] }
+      ]
+    },
+    {
+      "id": "accepted",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Preparing the tournament..." }]
+    },
+    {
+      "id": "player_accepted",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Your tournament is registered. Players have five minutes to sign up." }]
+    },
+    {
+      "id": "cancelled",
+      "endDialog": true,
+      "command": ["moddcorptournament organizer cancel"],
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "Come back whenever you're ready." }]
+    }
+  ]
+}

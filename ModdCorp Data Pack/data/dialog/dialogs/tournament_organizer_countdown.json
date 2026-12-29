@@ -1,0 +1,15 @@
+{
+  "id": "tournament_organizer_countdown",
+  "title": "Tournament Organizer",
+  "description": "Tournament Organizer",
+  "allowClose": true,
+  "entries": [
+    {
+      "id": "start",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "The tournament will start in 30 seconds." }]
+    }
+  ]
+}

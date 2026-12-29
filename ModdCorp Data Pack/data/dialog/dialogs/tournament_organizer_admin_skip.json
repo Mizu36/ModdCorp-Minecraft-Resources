@@ -1,0 +1,25 @@
+{
+  "id": "tournament_organizer_admin_skip",
+  "title": "Tournament Organizer",
+  "description": "Operator tournament controls",
+  "allowClose": true,
+  "entries": [
+    {
+      "id": "admin",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "As a server operator, you may cancel this tournament. Entry fees will be refunded; if it has begun, participating players other than you also receive 1,000 consolation. As the host, you may also skip the remaining NPC battles because no players remain." }],
+      "options": [
+        { "text": { "text": "Skip Remaining NPC Battles" }, "target": "closed", "command": ["moddcorptournament organizer skipnpc"] },
+        { "text": { "text": "Cancel Tournament" }, "target": "closed", "command": ["moddcorptournament organizer cancelactive"] },
+        { "text": { "text": "Close" }, "target": "closed", "command": ["moddcorptournament organizer cancel"] }
+      ]
+    },
+    {
+      "id": "closed",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "text": [{ "text": "Thank you." }]
+    }
+  ]
+}

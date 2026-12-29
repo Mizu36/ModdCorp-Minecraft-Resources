@@ -1,0 +1,24 @@
+{
+  "id": "tournament_organizer_active",
+  "title": "Tournament Organizer",
+  "description": "Tournament in progress",
+  "allowClose": true,
+  "entries": [
+    {
+      "id": "active",
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "portraits": [{ "path": "gym.png", "position": "INLINE", "brightness": 1 }],
+      "text": [{ "text": "All remaining tournament battles are between NPCs. As the host, you may skip them and randomly determine the remaining results." }],
+      "options": [
+        { "text": { "text": "Skip Remaining NPC Battles" }, "target": "closed", "command": ["moddcorptournament organizer skipnpc"] },
+        { "text": { "text": "Close" }, "target": "closed", "command": ["moddcorptournament organizer cancel"] }
+      ]
+    },
+    {
+      "id": "closed",
+      "endDialog": true,
+      "speaker": { "text": "Tournament Organizer", "color": "white" },
+      "text": [{ "text": "Thank you." }]
+    }
+  ]
+}
