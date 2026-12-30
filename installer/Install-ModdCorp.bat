@@ -3,12 +3,17 @@ rem ModdCorp Required Assets installer for Society: Sunlit Cobblemon.
 rem Everything below the marker line near the bottom is PowerShell (built into Windows)
 set "INSTALLER_DIR=%~dp0"
 set "INSTALLER_BAT=%~f0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText($env:INSTALLER_BAT); $m='#PS'+'-START'; Invoke-Expression $s.Substring($s.LastIndexOf($m)); exit $LASTEXITCODE"
-exit /b %errorlevel%
+rem Keep "call exit" on the same line: the script may replace this file while it runs.
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText($env:INSTALLER_BAT); $m='#PS'+'-START'; Invoke-Expression $s.Substring($s.LastIndexOf($m)); exit $LASTEXITCODE" & call exit /b %%errorlevel%%
 #PS-START
 $ErrorActionPreference = 'Stop'
 
 # ======================= DEVELOPER SETTINGS =======================
+
+# Raise this by 1 whenever this file is changed.
+# Older copies replace themselves with the latest release's copy only if its number is higher.
+$InstallerVersion = 1
+$InstallerAssetName = 'Install-ModdCorp.bat'
 
 $GitHubRepo    = 'Mizu36/ModdCorp-Minecraft-Resources'
 # Must match the file name attached to every GitHub release (no spaces; GitHub renames spaces to dots).
@@ -159,6 +164,31 @@ function Exit-WithMessage($message, $code) {
     exit $code
 }
 
+# Returns $true after replacing this file with a newer released copy. Any failure keeps the current copy.
+function Update-Installer {
+    $download = Join-Path ([IO.Path]::GetTempPath()) ('moddcorp_update_' + [Guid]::NewGuid().ToString('N'))
+    try {
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        $url = "https://github.com/$GitHubRepo/releases/latest/download/$InstallerAssetName"
+        Invoke-WebRequest -Uri $url -OutFile $download -UseBasicParsing -TimeoutSec 30
+        $new = [IO.File]::ReadAllText($download)
+        if (-not $new.Contains('#PS' + '-START') -or $new -notmatch '(?m)^\$InstallerVersion\s*=\s*(\d+)') { return $false }
+        if ([int]$Matches[1] -le $InstallerVersion) { return $false }
+
+        # cmd needs CRLF line endings and no byte order mark.
+        $new = $new -replace "`r?`n", "`r`n"
+        [IO.File]::WriteAllText($env:INSTALLER_BAT, $new, (New-Object Text.UTF8Encoding($false)))
+        Write-Host "Updated this installer to version $($Matches[1])."
+        return $true
+    } catch {
+        Write-Host "Could not check for a newer installer, continuing with this one: $($_.Exception.Message)"
+        return $false
+    } finally {
+        Remove-Item -LiteralPath $download -Force -ErrorAction SilentlyContinue
+    }
+}
+
 function Test-ModFile($path, $mod) {
     return (Test-Path -LiteralPath $path -PathType Leaf) -and
            ((Get-FileHash -LiteralPath $path -Algorithm SHA512).Hash -eq $mod.Sha512)
@@ -224,6 +254,13 @@ function Set-ResourcePacks($instance) {
 try {
     Write-Host '=== ModdCorp Required Assets Installer ==='
     Write-Host ''
+    # INSTALLER_UPDATED stops the restarted copy from updating again.
+    if (-not $env:INSTALLER_UPDATED -and (Update-Installer)) {
+        $env:INSTALLER_UPDATED = '1'
+        # Start-Process passes the quotes through unchanged, so paths like "Install (1).bat" work.
+        $restart = Start-Process -FilePath $env:ComSpec -ArgumentList ('/d /s /c ""{0}""' -f $env:INSTALLER_BAT) -NoNewWindow -Wait -PassThru
+        exit $restart.ExitCode
+    }
     Write-Host 'Close Minecraft before continuing; open games can overwrite resource pack settings.'
     if (-not $env:INSTALLER_NOPAUSE) { Read-Host 'Press Enter after closing Minecraft, or Ctrl+C to cancel' | Out-Null }
 
