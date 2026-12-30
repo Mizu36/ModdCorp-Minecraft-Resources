@@ -16,3 +16,4 @@ kubejs/startup_scripts/moddcorp/firstJoinServerSpawnStartup.js
 kubejs/server_scripts/moddcorp/serverTools/firstJoinServerSpawnServer.js
 pokemon_competitive_categories.json
 tests/
+kubejs/server_scripts/cobblemon/cobblemonSilphScope.js
