@@ -3,8 +3,8 @@ rem ModdCorp Required Assets installer for Society: Sunlit Cobblemon.
 rem Everything below the marker line near the bottom is PowerShell (built into Windows)
 set "INSTALLER_DIR=%~dp0"
 set "INSTALLER_BAT=%~f0"
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText($env:INSTALLER_BAT); $m='#PS'+'-START'; Invoke-Expression $s.Substring($s.LastIndexOf($m))"
-exit /b
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$s=[IO.File]::ReadAllText($env:INSTALLER_BAT); $m='#PS'+'-START'; Invoke-Expression $s.Substring($s.LastIndexOf($m)); exit $LASTEXITCODE"
+exit /b %errorlevel%
 #PS-START
 $ErrorActionPreference = 'Stop'
 
@@ -16,8 +16,40 @@ $AssetName     = 'ModdCorp-Required-Assets.zip'
 # A zip with one of these names next to this installer is used instead of downloading.
 $LocalZipNames = @('ModdCorp-Required-Assets.zip', 'ModdCorp Required Assets.zip')
 
-# Only these folders (relative to the instance) are copied out of the zip; everything else in the instance is left alone.
+# Only these folders (relative to the instance) are copied out of the zip.
 $FoldersToInstall = @('config', 'kubejs\startup_scripts', 'kubejs\client_scripts', 'resourcepacks')
+
+# Resource packs to enable in this order, replacing the existing selection.
+$ResourcePacks = @(
+    'vanilla',
+    'mod_resources',
+    'file/sunlit_overrides.zip',
+    'file/Lopy-Create-Pipez.zip',
+    'file/glow_up-1.5-1.20.1.zip',
+    'file/JourneyMap Extended Mob Icons v2.0.zip',
+    'file/updated_aquaculture-1.1.zip',
+    'file/MobCrates_1.20.1_v1.zip',
+    'file/JadeStardewValleyTheme.zip',
+    'file/Stardew_plaques v1.0.zip',
+    'file/CreateSophBackpacks.zip',
+    'file/Fairy Wings Elytra.zip',
+    'file/Better_Cats_V0.09.zip',
+    'file/Create Style for Refined Storage.zip',
+    'file/DerpWood.zip',
+    'file/BCG x AllTheMons 1.2.0.zip',
+    'file/RCT Trainers+ [1.5] v1.4.zip',
+    'file/Cobblemon - Icons for JourneyMap.zip',
+    'generated/fragmentum_layer',
+    'Moonlight Mods Dynamic Assets',
+    'pasturefix',
+    'resources/Cobblemon Move Effects Backport 1.1.zip',
+    'resources/ModdCorp Data Pack.zip',
+    'resources/literally_just_celesteela.zip',
+    'resources/sunlit-mons-5.0.zip',
+    'file/SocietyCoins.zip',
+    'file/ModdCorp Asset Pack.zip',
+    'file/ModdCorp Trainer Pack.zip'
+)
 
 # Files to delete from the instance on every install, relative to the instance folder.
 # Add scripts you have removed or merged so stale copies don't linger and crash the pack. Missing files are ignored.
@@ -114,9 +146,34 @@ function Exit-WithMessage($message, $code) {
     exit $code
 }
 
+function Set-ResourcePacks($instance) {
+    $path = Join-Path $instance 'options.txt'
+    $line = 'resourcePacks:' + (ConvertTo-Json -InputObject $ResourcePacks -Compress)
+    $content = ''
+    if (Test-Path -LiteralPath $path -PathType Leaf) {
+        $content = [IO.File]::ReadAllText($path, [Text.Encoding]::UTF8)
+    }
+
+    $pattern = '(?m)^resourcePacks:[^\r\n]*'
+    $matches = [regex]::Matches($content, $pattern)
+    if ($matches.Count -gt 1) { throw 'options.txt contains multiple resourcePacks entries; resolve them before installing.' }
+    if ($matches.Count -eq 1) {
+        $content = [regex]::Replace($content, $pattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $line })
+    } else {
+        if ($content.Length -gt 0 -and -not $content.EndsWith("`n") -and -not $content.EndsWith("`r")) {
+            $content += [Environment]::NewLine
+        }
+        $content += $line + [Environment]::NewLine
+    }
+    [IO.File]::WriteAllText($path, $content, (New-Object Text.UTF8Encoding($false)))
+    Write-Host 'Updated enabled resource packs in options.txt.'
+}
+
 try {
     Write-Host '=== ModdCorp Required Assets Installer ==='
     Write-Host ''
+    Write-Host 'Close Minecraft before continuing; open games can overwrite resource pack settings.'
+    if (-not $env:INSTALLER_NOPAUSE) { Read-Host 'Press Enter after closing Minecraft, or Ctrl+C to cancel' | Out-Null }
 
     $instances = @(Find-Instances)
     $instance = $null
@@ -236,8 +293,10 @@ try {
     }
     if ($copied -eq 0) { throw 'The zip did not contain any of the expected folders.' }
 
+    Set-ResourcePacks $instance
+
     Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
-    Exit-WithMessage 'Done! Restart the game (and server, if you run one) for the changes to take effect.' 0
+    Exit-WithMessage 'Done! Restart the game for the changes to take effect.' 0
 } catch {
     Exit-WithMessage ("Install failed: " + $_.Exception.Message) 1
 }
