@@ -12,5 +12,7 @@ easy-npc-door-fix/
 kubejs/config/
 kubejs/server_scripts/moddcorp/serverTools/regionProtectionCommands.js
 kubejs/startup_scripts/moddcorp/regionProtection.js
+kubejs/startup_scripts/moddcorp/firstJoinServerSpawnStartup.js
+kubejs/server_scripts/moddcorp/serverTools/firstJoinServerSpawnServer.js
 pokemon_competitive_categories.json
 tests/
