@@ -19,6 +19,19 @@ $LocalZipNames = @('ModdCorp-Required-Assets.zip', 'ModdCorp Required Assets.zip
 # Only these folders (relative to the instance) are copied out of the zip.
 $FoldersToInstall = @('config', 'kubejs\startup_scripts', 'kubejs\client_scripts', 'resourcepacks')
 
+# Third-party mods downloaded from their official host into "mods" (never bundled with this installer).
+# Replaces: other jars matching this pattern are removed so two versions are never loaded together.
+# Sha512: published with each file on Modrinth; update it together with FileName and Url.
+$ModDownloads = @(
+    @{
+        Name     = 'Simple Voice Chat 2.6.22 (Forge 1.20.1)'
+        FileName = 'voicechat-forge-1.20.1-2.6.22.jar'
+        Url      = 'https://cdn.modrinth.com/data/9eGKb6K1/versions/S11m0QIb/voicechat-forge-1.20.1-2.6.22.jar'
+        Sha512   = '23c8b3a593fe506af8d8e0edc0afb45349777d5cdea41ffc3fa99afc2e3b9bc7770bb9951f674017ea5b3c23e111b0c6031ebd61820c9a0b5191e3992d9c8798'
+        Replaces = 'voicechat-forge-*.jar'
+    }
+)
+
 # Resource packs to enable in this order, replacing the existing selection.
 $ResourcePacks = @(
     'vanilla',
@@ -146,6 +159,45 @@ function Exit-WithMessage($message, $code) {
     exit $code
 }
 
+function Test-ModFile($path, $mod) {
+    return (Test-Path -LiteralPath $path -PathType Leaf) -and
+           ((Get-FileHash -LiteralPath $path -Algorithm SHA512).Hash -eq $mod.Sha512)
+}
+
+# Downloads missing mods into the temporary folder, so a failure leaves the instance untouched.
+function Get-ModDownloads($instance, $work) {
+    foreach ($mod in $ModDownloads) {
+        if (Test-ModFile (Join-Path $instance "mods\$($mod.FileName)") $mod) { continue }
+        Write-Host "Downloading $($mod.Name)"
+        [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+        $ProgressPreference = 'SilentlyContinue'
+        $download = Join-Path $work $mod.FileName
+        Invoke-WebRequest -Uri $mod.Url -OutFile $download -UseBasicParsing
+        if (-not (Test-ModFile $download $mod)) {
+            throw "The download of $($mod.Name) is damaged or has changed. Nothing was changed; please try again."
+        }
+    }
+}
+
+function Install-Mods($instance, $work) {
+    $mods = Join-Path $instance 'mods'
+    foreach ($mod in $ModDownloads) {
+        $download = Join-Path $work $mod.FileName
+        if (Test-Path -LiteralPath $download -PathType Leaf) {
+            Copy-Item -LiteralPath $download -Destination (Join-Path $mods $mod.FileName) -Force
+            Write-Host "Installed mod: $($mod.Name)"
+        } else {
+            Write-Host "Mod already installed: $($mod.Name)"
+        }
+        Get-ChildItem -LiteralPath $mods -File |
+            Where-Object { $_.Name -like $mod.Replaces -and $_.Name -ne $mod.FileName } |
+            ForEach-Object {
+                Remove-Item -LiteralPath $_.FullName -Force
+                Write-Host "Removed other version: $($_.Name)"
+            }
+    }
+}
+
 function Set-ResourcePacks($instance) {
     $path = Join-Path $instance 'options.txt'
     $line = 'resourcePacks:' + (ConvertTo-Json -InputObject $ResourcePacks -Compress)
@@ -233,6 +285,8 @@ try {
         if ($inner.Count -eq 1) { $source = $inner[0].FullName }
     }
 
+    Get-ModDownloads $instance $work
+
     # Remove obsolete files and folders before copying, so the zip always wins.
     foreach ($rel in $FilesToDelete) {
         if (-not $rel) { continue }
@@ -293,6 +347,7 @@ try {
     }
     if ($copied -eq 0) { throw 'The zip did not contain any of the expected folders.' }
 
+    Install-Mods $instance $work
     Set-ResourcePacks $instance
 
     Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue
